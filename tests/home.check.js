@@ -75,6 +75,39 @@ async (page) => {
     await c2.close();
   }
 
+  // ---- Task 5: meta, closing CTA, no-JS ----
+  {
+    const c = await browser.newContext({ viewport: { width: 375, height: 812 } });
+    const q = await c.newPage();
+    await q.goto(BASE + '/');
+    const meta = await q.evaluate(() => ({
+      title: document.title,
+      desc: document.querySelector('meta[name="description"]')?.content,
+      ogTitle: document.querySelector('meta[property="og:title"]')?.content,
+      ogDesc: document.querySelector('meta[property="og:description"]')?.content,
+      ogImage: document.querySelector('meta[property="og:image"]')?.content,
+      canonical: document.querySelector('link[rel="canonical"]')?.href,
+    }));
+    expect('title', meta.title === '3K Kraft Studio · Custom Wedding Stationery', meta.title);
+    expect('description', !!meta.desc && meta.desc.includes('Taytay, Rizal'), meta.desc);
+    expect('og:title', meta.ogTitle === '3K Kraft Studio · Custom Wedding Stationery', meta.ogTitle);
+    expect('og:description', !!meta.ogDesc, meta.ogDesc);
+    expect('og:image', meta.ogImage === 'https://3kkraftstudio.com/order-form/assets/logo.png', meta.ogImage);
+    expect('canonical', meta.canonical === 'https://3kkraftstudio.com/', meta.canonical);
+    const cta = await q.$$eval('.cta a', (a) => a.map((x) => x.getAttribute('href'))).catch(() => []);
+    expect('closing CTA links to order form', cta.includes('/order-form/'), cta);
+    await c.close();
+
+    const c2 = await browser.newContext({ viewport: { width: 375, height: 812 }, javaScriptEnabled: false });
+    const q2 = await c2.newPage();
+    await q2.goto(BASE + '/');
+    expect('no-JS: hero visible', await q2.isVisible('.hero h1'), false);
+    expect('no-JS: order button visible', await q2.isVisible('.hero a[href="/order-form/"]'), false);
+    expect('no-JS: footer facebook visible', await q2.isVisible('footer a[href="https://www.facebook.com/3kkraftstudio/"]'), false);
+    expect('no-JS: product fallback link', await q2.isVisible('#products noscript, #products a[href="/order-form/"]').catch(() => false) || (await q2.content()).includes('See all our products'), false);
+    await c2.close();
+  }
+
   // ---- later tasks append their checks below ----
 
   return { pass: failures.length === 0, failures };

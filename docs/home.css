@@ -117,3 +117,9 @@ a { color: var(--accent); }
   color: var(--muted); font-size: .8rem; font-weight: 600; text-align: center; padding: 10px;
 }
 .gph svg { opacity: .85; }
+
+/* closing call to action */
+.cta { padding: 12px var(--gutter) 48px; }
+.cta__inner { max-width: 760px; text-align: center; background: var(--card); border-radius: 24px; padding: 36px 20px; box-shadow: 0 12px 32px rgba(58, 46, 51, .10), 0 2px 8px rgba(58, 46, 51, .06); }
+.cta h2 { font-size: clamp(1.7rem, 5.5vw, 2.3rem); color: var(--pink); }
+.cta p { color: var(--muted); margin-top: 8px; }

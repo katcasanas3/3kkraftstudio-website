@@ -1,18 +1,23 @@
 # 3K Kraft Studio website
 
-Live at **https://3kkraftstudio.com/order-form/**. The site is a single-page order form for now. Each order lands in **your email** and as a **new row in a Google Sheet**. Every uploaded photo and proof of payment is saved in **Google Drive**, one folder per order. It costs nothing to run.
+Live at **https://3kkraftstudio.com/** (homepage) and **https://3kkraftstudio.com/order-form/** (order form). Each order lands in **your email** and as a **new row in a Google Sheet**. Every uploaded photo and proof of payment is saved in **Google Drive**, one folder per order. It costs nothing to run.
 
 ```
 docs/                      everything that gets published (GitHub Pages serves this folder)
-  index.html               temporary homepage (sends visitors to /order-form/)
+  index.html               homepage (products, services, how it works, gallery)
+  home.css / home.js       homepage styles and logic (products and prices come from order-form/products.js)
+  gallery.js               ← EDIT THIS to add gallery photos (photos go in assets/gallery/)
   order-form/
     index.html             the order form page
     products.js            ← EDIT THIS: products, prices, fields, payment text, QR image, script URL
     styles.css             colours and fonts (brand tokens at the top)
     app.js                 form logic (no need to touch)
+    icons.js / shared.js   product icons and price formatting (shared with the homepage)
     assets/                logo, QR code, fonts, design preview images
 apps-script/Code.gs        the code that receives orders (pasted into Google, not published)
 
+```
+tests/*.check.js           browser checks (run through the Playwright MCP browser against a local server on port 5180)
 ```
 
 ## Everyday edits (all in `products.js`)
@@ -62,7 +67,8 @@ The repository `katcasanas3/3kkraftstudio-website` publishes the `docs/` folder 
 - Custom domain: **3kkraftstudio.com** (repository **Settings → Pages**), with **Enforce HTTPS** on.
 - GoDaddy DNS: four **A** records for `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, and **CNAME** `www` → `katcasanas3.github.io`.
 - To undo a change, revert the commit and push. The previous version is republished.
-- When the real homepage is ready, replace `docs/index.html`. The form stays at `/order-form/`.
+- Homepage product tiles link to `/order-form/?item=<product id>`, which opens the form with that item picked.
+- **Adding gallery photos:** put the photo in `docs/assets/gallery/`, then add a line to `docs/gallery.js` (instructions are at the top of that file).
 
 ### 4. Test before sharing the link
 - Place a test order with a few photos. Check that the email arrives, the Sheet has a new row, and the Drive folder has the files.
