@@ -14,7 +14,7 @@ async (page) => {
   await p.goto(BASE + '/');
   expect('stays on the homepage (no redirect)', new URL(p.url()).pathname === '/', p.url());
   const h1 = await p.textContent('h1').catch(() => null);
-  expect('h1 headline', h1 && h1.trim() === 'Custom wedding stationery, handmade in Taytay, Rizal', h1);
+  expect('h1 headline', h1 && h1.trim() === 'All your wedding paper, in one place 🤍', h1);
   const heroLinks = await p.$$eval('.hero a', (a) => a.map((x) => x.getAttribute('href'))).catch(() => []);
   expect('hero order button', heroLinks.includes('/order-form/'), heroLinks);
   expect('hero message button', heroLinks.includes('https://m.me/3kkraftstudio'), heroLinks);
