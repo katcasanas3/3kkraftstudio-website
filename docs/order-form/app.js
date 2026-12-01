@@ -499,8 +499,17 @@
   });
 
   /* ------------------------------------------------------------ products */
+  // "From ₱600 · to be quoted" when a starting price is known, else "To be quoted"
+  function quoteLine(p, qty) {
+    return p.fromPrice && qty ? 'From ' + peso(p.fromPrice * qty) + ' · to be quoted' : 'To be quoted';
+  }
+
   function priceLabel(p) {
-    if (p.quoteOnly) return p.min > 1 ? 'Quote · min. ' + p.min + ' pcs' : 'Price on request';
+    if (p.quoteOnly) {
+      const min = p.min > 1 ? 'min. ' + p.min + ' pcs' : '';
+      if (p.fromPrice) return 'From ' + peso(p.fromPrice) + ' each' + (min ? ' · ' + min : '');
+      return min ? 'Quote · ' + min : 'Price on request';
+    }
     return peso(p.price) + ' each';
   }
 
@@ -555,6 +564,7 @@
           window.orderIcon ? h('span', { class: 'item-page__icon' }, window.orderIcon(p, 36)) : null,
           h('h3', null, p.name),
           h('span', { class: 'item-page__price' }, priceLabel(p))),
+        p.priceNote ? h('p', { class: 'price-note' }, p.priceNote) : null,
         h('p', { class: 'autofill-note', hidden: true, role: 'status' },
           'We filled in some details from your other items. Change them if they\'re different.'),
         qtyField.el);
@@ -600,7 +610,7 @@
       const updateQty = () => {
         const q = getQty(entry);
         dec.disabled = q <= minQ;
-        lineTotal.textContent = p.quoteOnly ? 'To be quoted' : q ? '= ' + peso(q * p.price) : '';
+        lineTotal.textContent = p.quoteOnly ? quoteLine(p, q) : q ? '= ' + peso(q * p.price) : '';
         if (p.qtyFrom) syncNote(entry);
         updateTotals();
       };
@@ -681,7 +691,7 @@
       ? t.items.map((it, i) => h('li', { class: it.p.quoteOnly ? 'is-quote' : null },
           h('span', null, it.p.name + ' × ' + it.qty, ' ',
             h('button', { type: 'button', class: 'linklike summary__edit', 'aria-label': 'Edit ' + it.p.name, onclick: () => go(1, i) }, 'Edit')),
-          h('span', null, it.p.quoteOnly ? 'To be quoted' : peso(it.p.price * it.qty))))
+          h('span', null, it.p.quoteOnly ? quoteLine(it.p, it.qty) : peso(it.p.price * it.qty))))
       : [h('li', { class: 'is-empty' }, 'No items yet.')]));
     $('sum-subtotal').textContent = peso(t.subtotal);
     $('sum-dp').textContent = peso(t.downpayment);

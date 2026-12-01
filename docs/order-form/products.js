@@ -91,6 +91,7 @@ window.ORDER_CONFIG = {
   /* ------------------------------------------------------------------
      PRODUCTS — prices in PHP. `min` = minimum quantity (default 1).
      quoteOnly: true  → shows "To be quoted" and is not added to the total.
+     fromPrice / priceNote (optional, quote items) → starting price and a short note on the item page.
      ------------------------------------------------------------------ */
   products: [
     // Shown in this order: alphabetical, with "Others" always last.
@@ -189,6 +190,8 @@ window.ORDER_CONFIG = {
     },
     {
       id: 'invitation', name: 'Wedding invitation', price: null, quoteOnly: true, min: 5,
+      fromPrice: 120, // starting price per invitation, shown as "From ₱120 each" (not added to the subtotal)
+      priceNote: 'Starts at ₱120 per invitation (3 pages). The final price depends on the number of pages, paper and finish, and we\'ll confirm it in your quote.',
       fields: [ // TODO confirm fields
         ...COUPLE,
         { id: 'venue', label: 'Ceremony and reception venue', type: 'text', required: true },
