@@ -54,6 +54,27 @@ async (page) => {
     await c.close();
   }
 
+  // ---- Task 4: gallery ----
+  {
+    const c = await browser.newContext({ viewport: { width: 375, height: 812 } });
+    const q = await c.newPage();
+    await q.goto(BASE + '/');
+    const ph = await q.$$eval('#gallery .gph', (x) => x.map((e) => e.textContent.trim()));
+    expect('6 placeholders when no photos', ph.length === 6, ph.length);
+    expect('placeholder label', ph.every((t) => t === 'Photos coming soon'), ph);
+    expect('no gallery images when empty', (await q.$$eval('#gallery img', (x) => x.length)) === 0, 'imgs');
+    await c.close();
+
+    const c2 = await browser.newContext({ viewport: { width: 375, height: 812 } });
+    const q2 = await c2.newPage();
+    await q2.route('**/gallery.js', (r) => r.fulfill({ contentType: 'text/javascript', body: "window.GALLERY = [{ src: '/order-form/assets/logo.png', alt: 'test photo' }];" }));
+    await q2.goto(BASE + '/');
+    const imgs = await q2.$$eval('#gallery img', (x) => x.map((e) => ({ alt: e.alt, lazy: e.getAttribute('loading') })));
+    expect('one photo renders', imgs.length === 1 && imgs[0].alt === 'test photo' && imgs[0].lazy === 'lazy', imgs);
+    expect('no placeholders with photos', (await q2.$$eval('#gallery .gph', (x) => x.length)) === 0, 'placeholders');
+    await c2.close();
+  }
+
   // ---- later tasks append their checks below ----
 
   return { pass: failures.length === 0, failures };

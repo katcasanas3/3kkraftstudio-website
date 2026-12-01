@@ -60,9 +60,36 @@
     });
   }
 
+  /* Gallery from gallery.js; until photos are added, show "coming soon" tiles. */
+  function renderGallery(mount) {
+    const photos = (window.GALLERY || []).filter((g) => g && g.src);
+    if (photos.length) {
+      photos.forEach((g) => {
+        const fig = el('figure', 'gitem');
+        const img = el('img');
+        img.src = g.src; img.alt = g.alt || ''; img.loading = 'lazy'; img.decoding = 'async';
+        fig.append(img);
+        mount.append(fig);
+      });
+      return;
+    }
+    const sample = ['money-envelope', 'invitation', 'place-card', 'scratch-card', 'thank-you-tag', 'vow-booklet'];
+    const tints = ['#FBD5E2', '#DCE6C6', '#CFEDEC', '#FEEDB0', '#FDD9A3', '#FBD5E2'];
+    sample.forEach((id, i) => {
+      const tile = el('div', 'gph');
+      tile.style.background = tints[i];
+      const p = C && C.products.find((x) => x.id === id);
+      const icon = p && window.orderIcon ? window.orderIcon(p, 56) : null;
+      if (icon) tile.append(icon);
+      tile.append(el('span', null, 'Photos coming soon'));
+      mount.append(tile);
+    });
+  }
+
   if (C) {
     renderProducts($('product-tiles'));
     renderServices($('service-cards'));
   }
+  renderGallery($('gallery-grid'));
   $('year').textContent = new Date().getFullYear();
 })();
