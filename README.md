@@ -15,8 +15,6 @@ docs/                      everything that gets published (GitHub Pages serves t
     icons.js / shared.js   product icons and price formatting (shared with the homepage)
     assets/                logo, QR code, fonts, design preview images
 apps-script/Code.gs        the code that receives orders (pasted into Google, not published)
-
-```
 tests/*.check.js           browser checks (run through the Playwright MCP browser against a local server on port 5180)
 ```
 

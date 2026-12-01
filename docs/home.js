@@ -4,6 +4,9 @@
   'use strict';
   const C = window.ORDER_CONFIG;
   const $ = (id) => document.getElementById(id);
+  // shared.js formats prices; fall back to a simple label if it fails to load.
+  const priceLabel = window.orderPriceLabel
+    || ((p) => (p.quoteOnly ? (p.fromPrice ? 'From ₱' + p.fromPrice + ' each' : 'Price on request') : '₱' + p.price + ' each'));
 
   function el(tag, cls, text) {
     const e = document.createElement(tag);
@@ -19,7 +22,7 @@
       a.href = '/order-form/?item=' + encodeURIComponent(p.id);
       const icon = window.orderIcon && window.orderIcon(p, 48);
       if (icon) { const wrap = el('span', 'ptile__icon'); wrap.append(icon); a.append(wrap); }
-      a.append(el('span', 'ptile__name', p.name), el('span', 'ptile__price', window.orderPriceLabel(p)));
+      a.append(el('span', 'ptile__name', p.name), el('span', 'ptile__price', priceLabel(p)));
       mount.append(a);
     });
   }
@@ -46,10 +49,10 @@
     const cards = [
       { icon: svgIcon(SERVICE_ICONS.design), title: 'Custom designs', text: 'Send us your inspiration photos and we\'ll design around them.' },
       { icon: inv && window.orderIcon ? window.orderIcon(inv, 44) : null, title: 'Wedding invitations',
-        text: 'Designed for your wedding and quoted per order.' + (inv ? ' ' + window.orderPriceLabel(inv) + '.' : '') },
-      { icon: svgIcon(SERVICE_ICONS.rush), title: 'Rush orders', text: 'Need it sooner? We accept rush orders, subject to availability.' },
+        text: 'Designed for your wedding and quoted per order.' + (inv ? ' ' + priceLabel(inv) + '.' : '') },
+      { icon: svgIcon(SERVICE_ICONS.rush), title: 'Rush orders', text: 'Need it sooner? We can rush it, subject to availability.' },
       { icon: svgIcon(SERVICE_ICONS.shipping), title: 'Shipping',
-        text: 'We ship from Taytay, Rizal via ' + ship.join(' or ') + '. The shipping fee depends on your location.' },
+        text: 'We ship via ' + ship.join(' or ') + '. The shipping fee depends on your location.' },
     ];
     cards.forEach((c) => {
       const card = el('article', 'scard');

@@ -47,7 +47,14 @@ async (page) => {
     expect('invitation card price from config', invCard && invCard.t.includes('₱120') && invCard.t.includes('min. 5'), invCard && invCard.t);
     const ship = cards.find((x) => x.h === 'Shipping');
     const opts = await q.evaluate(() => window.ORDER_CONFIG.shippingOptions);
-    expect('shipping card lists options + Taytay', ship && opts.every((o) => ship.t.includes(o)) && ship.t.includes('Taytay, Rizal'), ship && ship.t);
+    expect('shipping card lists options', ship && opts.every((o) => ship.t.includes(o)), ship && ship.t);
+    // No repetition: location only in the hero and footer; turnaround and rush once each.
+    const all = await q.innerText('body');
+    const count = (s) => all.split(s).length - 1;
+    expect('"Taytay" appears twice (hero + footer)', count('Taytay') === 2, count('Taytay'));
+    expect('"3–7 days" appears once', count('3–7 days') === 1, count('3–7 days'));
+    expect('rush mentioned once', count('ush orders') === 1, count('ush orders'));
+    expect('"Start your order" appears twice (hero + closing)', count('Start your order') === 2, count('Start your order'));
     const steps = await q.$$eval('#how .how__step h3', (s) => s.map((x) => x.textContent.trim()));
     expect('how-it-works steps', JSON.stringify(steps) === JSON.stringify(['Choose your items', 'Add the details', 'Pay the 50% downpayment', 'We confirm everything', 'We make it (3–7 days)', 'We ship it']), steps);
     expect('no overflow (services)', !(await q.evaluate(() => document.documentElement.scrollWidth > innerWidth)), 'overflow');
@@ -104,8 +111,24 @@ async (page) => {
     expect('no-JS: hero visible', await q2.isVisible('.hero h1'), false);
     expect('no-JS: order button visible', await q2.isVisible('.hero a[href="/order-form/"]'), false);
     expect('no-JS: footer facebook visible', await q2.isVisible('footer a[href="https://www.facebook.com/3kkraftstudio/"]'), false);
-    expect('no-JS: product fallback link', await q2.isVisible('#products noscript, #products a[href="/order-form/"]').catch(() => false) || (await q2.content()).includes('See all our products'), false);
+    const bodyText = await q2.innerText('body');
+    expect('no-JS: product fallback text is shown', bodyText.includes('See all our products in the order form'), bodyText.slice(0, 200));
+    expect('no-JS: "What we do" (needs JS) is hidden', !(await q2.isVisible('#services')), 'visible');
+    expect('no-JS: "Our work" (needs JS) is hidden', !(await q2.isVisible('#gallery')), 'visible');
     await c2.close();
+  }
+
+  // ---- Final-review fix: homepage works if shared.js fails to load ----
+  {
+    const c = await browser.newContext({ viewport: { width: 375, height: 812 } });
+    const q = await c.newPage();
+    const e2 = []; q.on('pageerror', (e) => e2.push(e.message));
+    await q.route('**/order-form/shared.js', (r) => r.fulfill({ status: 404, body: '' }));
+    await q.goto(BASE + '/');
+    const n = await q.$$eval('.ptile', (t) => t.length);
+    expect('homepage tiles without shared.js', n === 12, n);
+    expect('no page errors without shared.js (home)', e2.length === 0, e2);
+    await c.close();
   }
 
   // ---- later tasks append their checks below ----

@@ -17,6 +17,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500&family=Nunito:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="/home.css">
+  <!-- These sections are built by JavaScript; without it, hide them rather than show empty headings. -->
+  <noscript><style>#services, #gallery, #products-lead { display: none; }</style></noscript>
   <!-- Products, prices and icons come from the order form, so both pages always match. -->
   <script src="/order-form/products.js" defer></script>
   <script src="/order-form/icons.js" defer></script>
@@ -37,12 +39,12 @@
   </header>
 
   <main>
-    <section class="section" id="products" aria-labelledby="products-title">
+    <section class="section" id="gallery" aria-labelledby="gallery-title">
       <div class="wrap">
-        <h2 id="products-title">Our products</h2>
-        <p class="section__lead">Tap any item to start an order with it.</p>
-        <div class="ptiles" id="product-tiles"></div>
-        <noscript><p class="section__lead">See all our products in the <a href="/order-form/">order form</a>.</p></noscript>
+        <h2 id="gallery-title">Our work</h2>
+        <p class="section__lead">A few pieces we've made for couples.</p>
+        <div class="gallery" id="gallery-grid"></div>
+        <p class="center"><a href="https://www.facebook.com/3kkraftstudio/" target="_blank" rel="noopener">See more on our Facebook page</a></p>
       </div>
     </section>
 
@@ -63,26 +65,25 @@
           <li class="how__step"><h3>Add the details</h3><p>Names, dates and inspiration photos for each item.</p></li>
           <li class="how__step"><h3>Pay the 50% downpayment</h3><p>Scan our QR code and send us your receipt.</p></li>
           <li class="how__step"><h3>We confirm everything</h3><p>We message you to check the details and send any quotes.</p></li>
-          <li class="how__step"><h3>We make it (3–7 days)</h3><p>Depending on quantity. Rush orders are subject to availability.</p></li>
-          <li class="how__step"><h3>We ship it</h3><p>Straight to you from Taytay, Rizal.</p></li>
+          <li class="how__step"><h3>We make it (3–7 days)</h3><p>Depending on quantity.</p></li>
+          <li class="how__step"><h3>We ship it</h3><p>Right to your door.</p></li>
         </ol>
-        <p class="center"><a class="btn" href="/order-form/">Start your order</a></p>
       </div>
     </section>
 
-    <section class="section" id="gallery" aria-labelledby="gallery-title">
+    <section class="section" id="products" aria-labelledby="products-title">
       <div class="wrap">
-        <h2 id="gallery-title">Our work</h2>
-        <p class="section__lead">A few pieces we've made for couples.</p>
-        <div class="gallery" id="gallery-grid"></div>
-        <p class="center"><a href="https://www.facebook.com/3kkraftstudio/" target="_blank" rel="noopener">See more on our Facebook page</a></p>
+        <h2 id="products-title">Our products</h2>
+        <p class="section__lead" id="products-lead">Tap any item to start an order with it.</p>
+        <div class="ptiles" id="product-tiles"></div>
+        <noscript><p class="section__lead">See all our products in the <a href="/order-form/">order form</a>.</p></noscript>
       </div>
     </section>
 
     <section class="cta" aria-labelledby="cta-title">
       <div class="wrap cta__inner">
         <h2 id="cta-title">Ready to start?</h2>
-        <p>Production takes 3–7 days depending on quantity, so plan ahead.</p>
+        <p>Questions first? Message us anytime.</p>
         <div class="hero__actions">
           <a class="btn" href="/order-form/">Start your order</a>
           <a class="btn btn--ghost" href="https://m.me/3kkraftstudio" target="_blank" rel="noopener">Message us</a>

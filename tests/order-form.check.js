@@ -53,6 +53,19 @@ async (page) => {
     expect('others label', labels['sel-others'] === 'Price on request', labels['sel-others']);
     await p.close();
   }
+  // shared.js missing (stale cache / failed request): the form must still work
+  {
+    const p = await ctx.newPage();
+    const errs = []; p.on('pageerror', (e) => errs.push(e.message));
+    await p.route('**/order-form/shared.js', (r) => r.fulfill({ status: 404, body: '' }));
+    await p.goto(BASE + '/order-form/');
+    const n = await p.$$eval('.tile', (t) => t.length).catch(() => 0);
+    expect('form renders without shared.js', n === 12, n);
+    const label = await p.textContent('label[for="sel-place-card"] .tile__price').catch(() => null);
+    expect('price label without shared.js', label === '₱10 each', label);
+    expect('no page errors without shared.js', errs.length === 0, errs);
+    await p.close();
+  }
   await ctx.close();
   return { pass: failures.length === 0, failures };
 }

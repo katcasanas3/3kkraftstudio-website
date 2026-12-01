@@ -6,7 +6,9 @@
   const C = window.ORDER_CONFIG;
   const MB = 1024 * 1024;
   const MAX_PAYLOAD = 40 * MB; // Apps Script accepts ~50 MB per request
-  const peso = window.orderPeso; // shared.js
+  // shared.js formats prices; the fallbacks keep the form working if that file
+  // fails to load (e.g. a phone holding an older cached copy right after an update).
+  const peso = window.orderPeso || ((n) => '₱' + Number(n).toLocaleString('en-PH', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }));
   const $ = (id) => document.getElementById(id);
 
   const form = $('order-form');
@@ -502,7 +504,8 @@
     return p.fromPrice && qty ? 'From ' + peso(p.fromPrice * qty) + ' · to be quoted' : 'To be quoted';
   }
 
-  const priceLabel = window.orderPriceLabel; // shared.js
+  const priceLabel = window.orderPriceLabel // shared.js
+    || ((p) => (p.quoteOnly ? (p.fromPrice ? 'From ' + peso(p.fromPrice) + ' each' : 'Price on request') : peso(p.price) + ' each'));
 
   function renderProducts() {
     const grid = $('product-grid');
