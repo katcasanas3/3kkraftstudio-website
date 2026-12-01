@@ -6,9 +6,7 @@
   const C = window.ORDER_CONFIG;
   const MB = 1024 * 1024;
   const MAX_PAYLOAD = 40 * MB; // Apps Script accepts ~50 MB per request
-  const pesoWhole = new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP', maximumFractionDigits: 0 });
-  const pesoCents = new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP', minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const peso = (n) => (Number.isInteger(n) ? pesoWhole : pesoCents).format(n);
+  const peso = window.orderPeso; // shared.js
   const $ = (id) => document.getElementById(id);
 
   const form = $('order-form');
@@ -504,14 +502,7 @@
     return p.fromPrice && qty ? 'From ' + peso(p.fromPrice * qty) + ' · to be quoted' : 'To be quoted';
   }
 
-  function priceLabel(p) {
-    if (p.quoteOnly) {
-      const min = p.min > 1 ? 'min. ' + p.min + ' pcs' : '';
-      if (p.fromPrice) return 'From ' + peso(p.fromPrice) + ' each' + (min ? ' · ' + min : '');
-      return min ? 'Quote · ' + min : 'Price on request';
-    }
-    return peso(p.price) + ' each';
-  }
+  const priceLabel = window.orderPriceLabel; // shared.js
 
   function renderProducts() {
     const grid = $('product-grid');
@@ -1056,6 +1047,14 @@
   document.title = 'Order Form · ' + C.businessName;
   $('preview-banner').hidden = !!C.scriptUrl;
   renderProducts();
+  // Links like /order-form/?item=scratch-card (from the homepage) pre-pick that item.
+  const preselect = C.products.find((p) => p.id === new URLSearchParams(location.search).get('item'));
+  if (preselect) {
+    const cb = $('sel-' + preselect.id);
+    cb.checked = true;
+    cb.dispatchEvent(new Event('change', { bubbles: true }));
+    dirty = false; // arriving from a link isn't unsaved work: no "leave site?" prompt
+  }
   renderCustomer();
   updateTotals();
   history.replaceState({ s: 0, i: 0 }, '');
