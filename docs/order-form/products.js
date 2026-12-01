@@ -101,7 +101,7 @@ window.ORDER_CONFIG = {
         { id: 'design', label: 'Design you chose', type: 'text', required: true, placeholder: 'Design name or number',
           link: { url: 'https://canva.link/o0la7pf0zuvv00w', text: 'See vow booklet designs' },
           hint: 'Open our designs, pick one, then type its name or number here.' },
-        { id: 'monogram', label: 'Monogram', type: 'textfile', required: true, hint: 'Type your initials (e.g. J & M) or upload your own monogram.' },
+        { id: 'monogram', label: 'Monogram', type: 'textfile', required: false, hint: 'Type your initials (e.g. J & M) or upload your own monogram.' },
       ],
     },
     {
