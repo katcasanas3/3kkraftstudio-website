@@ -26,27 +26,6 @@
    or leave it out to show a plain colour swatch. */
 const DESIGNS = {
   // TODO: replace with your real design names and preview images
-  envelope: [
-    { label: 'Classic', color: '#FDE3EC' },
-    { label: 'Floral', color: '#E7EED9' },
-    { label: 'Minimal', color: '#DDF1F0' },
-    { label: 'Rustic', color: '#FEF0C2' },
-  ],
-  vows: [
-    { label: 'Classic', color: '#FDE3EC' },
-    { label: 'Floral', color: '#E7EED9' },
-    { label: 'Minimal', color: '#DDF1F0' },
-  ],
-  scratch: [
-    { label: 'Heart', color: '#E7EED9' },
-    { label: 'Classic', color: '#FDE3EC' },
-    { label: 'Minimal', color: '#DDF1F0' },
-  ],
-  menu: [
-    { label: 'Classic', color: '#FDE3EC' },
-    { label: 'Floral', color: '#E7EED9' },
-    { label: 'Minimal', color: '#DDF1F0' },
-  ],
   general: [
     { label: 'Classic', color: '#FDE3EC' },
     { label: 'Floral', color: '#E7EED9' },
@@ -54,12 +33,20 @@ const DESIGNS = {
   ],
 };
 
-/* Fields that several products share. */
+/* Fields that several products share.
+   Groom, bride and wedding date are typed once: when the customer moves to
+   another item, these fill in automatically (they can still change them). */
 const COUPLE = [
-  { id: 'groom', label: 'Name of groom', type: 'text', required: true },
-  { id: 'bride', label: 'Name of bride', type: 'text', required: true },
-  { id: 'date', label: 'Wedding date', type: 'date', required: true },
+  { id: 'groom', label: "Groom's name", type: 'text', required: true, error: "Please enter the groom's name." },
+  { id: 'bride', label: "Bride's name", type: 'text', required: true, error: "Please enter the bride's name." },
+  { id: 'date', label: 'Wedding date', type: 'date', required: true, error: 'Please choose the wedding date.' },
 ];
+
+/* Optional inspiration upload used on the card items instead of a design picker. */
+const INSPIRATION = {
+  id: 'inspiration', label: 'Inspiration photos', type: 'file', multiple: true, accept: 'image/*', required: false,
+  hint: 'Upload any designs, colors or styles you like. We\'ll use them as a guide.',
+};
 
 window.ORDER_CONFIG = {
   businessName: '3K Kraft Studio',
@@ -70,7 +57,7 @@ window.ORDER_CONFIG = {
   scriptUrl: 'https://script.google.com/macros/s/AKfycbzjhQhGihHocgAoPnnpqIZiEMP7STbIQ0WUsRyv3RWWWZaL3gUtOxCEoylVYFZOgdul/exec',
 
   downpaymentRate: 0.5,
-  totalNote: 'Final total will be confirmed after invitation quote. 50% downpayment required.',
+  totalNote: 'Final total will be confirmed after the invitation quote. 50% downpayment required.',
 
   payment: {
     qrImage: '/order-form/assets/qr-placeholder.svg', // replace with your real QR image
@@ -84,6 +71,7 @@ window.ORDER_CONFIG = {
   },
 
   shippingOptions: ['J&T', 'Lalamove'],
+  shippingNote: "We're located in Taytay, Rizal. The shipping fee varies depending on your location and is shouldered by you. We'll tell you the exact amount once your order is ready for delivery.",
 
   /* An optional notes box is added to the end of every item. Set to null to remove it. */
   itemNote: { label: 'Notes for this item', hint: 'Anything else we should know about this item?' },
@@ -96,7 +84,7 @@ window.ORDER_CONFIG = {
 
   confirmation: {
     title: 'Thank you!',
-    message: 'We received your order and will contact you shortly to confirm details and send your invitation quote.',
+    message: 'We received your order and will contact you shortly to confirm the details and send your invitation quote.',
   },
 
   /* ------------------------------------------------------------------
@@ -104,90 +92,7 @@ window.ORDER_CONFIG = {
      quoteOnly: true  → shows "To be quoted" and is not added to the total.
      ------------------------------------------------------------------ */
   products: [
-    {
-      id: 'name-card', name: 'Name card', price: 10,
-      fields: [ // TODO confirm fields
-        { id: 'names', label: 'List of names', type: 'textarea', required: true, hint: 'One name per line.' },
-        { id: 'design', label: 'Choose design', type: 'design', options: DESIGNS.general, required: true },
-      ],
-    },
-    {
-      id: 'thank-you-card', name: 'Thank you card', price: 10,
-      fields: [ // TODO confirm fields
-        { id: 'names', label: 'Names on the card', type: 'text', required: true, placeholder: 'e.g. Juan & Maria' },
-        { id: 'date', label: 'Wedding date', type: 'date', required: true },
-        { id: 'design', label: 'Choose design', type: 'design', options: DESIGNS.general, required: true },
-        { id: 'message', label: 'Message', type: 'textarea', required: false, hint: 'Leave blank to use our standard thank-you message.' },
-      ],
-    },
-    {
-      id: 'note-card', name: 'Note card', price: 10,
-      fields: [ // TODO confirm fields
-        { id: 'message', label: 'Message on the card', type: 'textarea', required: true },
-        { id: 'design', label: 'Choose design', type: 'design', options: DESIGNS.general, required: true },
-      ],
-    },
-    {
-      id: 'scratch-card', name: 'Scratch card', price: 10,
-      fields: [
-        { id: 'design', label: 'Choose design', type: 'design', options: DESIGNS.scratch, required: true },
-        ...COUPLE,
-      ],
-    },
-    {
-      id: 'money-envelope', name: 'Money envelope', price: 15,
-      fields: [
-        ...COUPLE,
-        { id: 'theme', label: 'Theme (preferred colour)', type: 'text', required: true, placeholder: 'e.g. sage green and ivory' },
-        { id: 'design', label: 'Design you chose', type: 'text', required: true, placeholder: 'Design name or number',
-          link: { url: 'https://canva.link/fth7h4q7v83c42s', text: 'See money envelope designs' },
-          hint: 'Open our designs, pick one, then type its name or number here.' },
-        { id: 'qr', label: 'QR codes', type: 'file', multiple: true, accept: 'image/*', required: false, hint: 'Upload the QR codes to print, e.g. GCash or Maya.' },
-      ],
-    },
-    {
-      id: 'menu-card', name: 'Menu card', price: 15,
-      fields: [
-        { id: 'menu', label: 'List of menu', type: 'textarea', required: true, hint: 'One dish per line.' },
-        { id: 'design', label: 'Choose design', type: 'design', options: DESIGNS.menu, required: true },
-      ],
-    },
-    {
-      id: 'place-card', name: 'Place card (with picture)', price: 15,
-      qtyFrom: 'attendees', // quantity follows the number of attendees listed
-      fields: [
-        {
-          id: 'attendees', label: 'List of attendees', type: 'repeat', required: true,
-          addLabel: 'Add attendee', itemName: 'attendee',
-          columns: [
-            { id: 'title', label: 'Title', type: 'select', options: ['Mr.', 'Ms.', 'Mrs.', 'Dr.', 'Engr.', 'Atty.', 'None'] },
-            { id: 'first', label: 'First name', required: true },
-            { id: 'surname', label: 'Surname' },
-          ],
-        },
-        // TODO confirm: does the place card still need a photo upload?
-        { id: 'photos', label: 'Pictures', type: 'file', multiple: true, accept: 'image/*', required: false, hint: 'You can select several photos at once.' },
-      ],
-    },
-    {
-      id: 'postcard', name: 'Postcard (with picture)', price: 20,
-      fields: [ // TODO confirm design + message fields
-        // Uploads are optional; customers can also send a link or send photos later.
-        { id: 'photos', label: 'Pictures', type: 'file', multiple: true, accept: 'image/*', required: false,
-          hint: 'Upload your photos here, or paste a link to them below.' },
-        { id: 'photoLink', label: 'Or paste a link to your photos', reportLabel: 'Photo link', type: 'url', required: false, placeholder: 'https://drive.google.com/…',
-          hint: 'Google Drive, Google Photos or Dropbox. Please set sharing to "Anyone with the link".' },
-        { id: 'design', label: 'Choose design', type: 'design', options: DESIGNS.general, required: true },
-        { id: 'message', label: 'Message', type: 'textarea', required: false },
-      ],
-    },
-    {
-      id: 'wedding-fan', name: 'Wedding fan', price: 35,
-      fields: [ // TODO confirm fields
-        ...COUPLE,
-        { id: 'design', label: 'Choose design', type: 'design', options: DESIGNS.general, required: true },
-      ],
-    },
+    // Shown in this order (alphabetical). Keep new products in alphabetical order too.
     {
       id: 'vow-booklet', name: 'Customized vow booklet', price: 150,
       fields: [
@@ -199,12 +104,95 @@ window.ORDER_CONFIG = {
       ],
     },
     {
+      id: 'menu-card', name: 'Menu card', price: 15,
+      fields: [
+        { id: 'menu', label: 'Menu items', type: 'textarea', required: true, hint: 'One dish per line.' },
+        INSPIRATION,
+      ],
+    },
+    {
+      id: 'money-envelope', name: 'Money envelope', price: 15,
+      fields: [
+        ...COUPLE,
+        { id: 'theme', label: 'Theme (preferred color)', type: 'text', required: true, placeholder: 'e.g. sage green and ivory' },
+        { id: 'design', label: 'Design you chose', type: 'text', required: true, placeholder: 'Design name or number',
+          link: { url: 'https://canva.link/fth7h4q7v83c42s', text: 'See money envelope designs' },
+          hint: 'Open our designs, pick one, then type its name or number here.' },
+        { id: 'qr', label: 'QR codes', type: 'file', multiple: true, accept: 'image/*', required: false, hint: 'Upload the QR codes to print, e.g. GCash or Maya.' },
+      ],
+    },
+    {
+      id: 'note-card', name: 'Note card', price: 10,
+      fields: [ // TODO confirm fields
+        { id: 'message', label: 'Message on the card', type: 'textarea', required: true },
+        INSPIRATION,
+      ],
+    },
+    {
+      id: 'place-card', name: 'Place card', price: 10,
+      fields: [ // TODO confirm fields
+        { id: 'names', label: 'List of names', type: 'textarea', required: true, hint: 'One name per line.' },
+        INSPIRATION,
+      ],
+    },
+    {
+      id: 'place-card-photo', name: 'Place card (with picture)', price: 15,
+      qtyFrom: 'attendees', // quantity follows the number of attendees listed
+      fields: [
+        {
+          id: 'attendees', label: 'List of attendees', type: 'repeat', required: true,
+          addLabel: 'Add attendee', itemName: 'attendee',
+          columns: [
+            { id: 'title', label: 'Title', type: 'select', options: ['Mr.', 'Ms.', 'Mrs.', 'Dr.', 'Engr.', 'Atty.', 'None'] },
+            { id: 'first', label: 'First name', required: true },
+            { id: 'surname', label: 'Surname' },
+          ],
+        },
+        { id: 'photos', label: 'Pictures', type: 'file', multiple: true, accept: 'image/*', required: false, hint: 'You can select several photos at once.' },
+        INSPIRATION,
+      ],
+    },
+    {
+      id: 'postcard', name: 'Postcard (with picture)', price: 20,
+      fields: [ // TODO confirm message field
+        { id: 'photos', label: 'Pictures', type: 'file', multiple: true, accept: 'image/*', required: false,
+          hint: 'Upload your photos here, or paste a link to them below.' },
+        { id: 'photoLink', label: 'Or paste a link to your photos', reportLabel: 'Photo link', type: 'url', required: false, placeholder: 'https://drive.google.com/…',
+          hint: 'Google Drive, Google Photos or Dropbox. Please set sharing to "Anyone with the link".' },
+        INSPIRATION,
+        { id: 'message', label: 'Message', type: 'textarea', required: false },
+      ],
+    },
+    {
+      id: 'scratch-card', name: 'Scratch card', price: 10,
+      fields: [
+        ...COUPLE,
+        INSPIRATION,
+      ],
+    },
+    {
+      id: 'thank-you-card', name: 'Thank you card', price: 10,
+      fields: [ // TODO confirm fields
+        { id: 'names', label: 'Names on the card', type: 'text', required: true, placeholder: 'e.g. Juan & Maria', prefill: 'couple' },
+        { id: 'date', label: 'Wedding date', type: 'date', required: true, error: 'Please choose the wedding date.' },
+        INSPIRATION,
+        { id: 'message', label: 'Message', type: 'textarea', required: false, hint: 'Leave blank to use our standard thank-you message.' },
+      ],
+    },
+    {
+      id: 'wedding-fan', name: 'Wedding fan', price: 35,
+      fields: [ // TODO confirm fields
+        ...COUPLE,
+        { id: 'design', label: 'Choose design', type: 'design', options: DESIGNS.general, required: true },
+      ],
+    },
+    {
       id: 'invitation', name: 'Wedding invitation', price: null, quoteOnly: true, min: 5,
       fields: [ // TODO confirm fields
         ...COUPLE,
         { id: 'venue', label: 'Ceremony and reception venue', type: 'text', required: true },
-        { id: 'motif', label: 'Motif, colours and design ideas', type: 'textarea', required: false },
-        { id: 'inspiration', label: 'Inspiration photos', type: 'file', multiple: true, accept: 'image/*', required: false },
+        { id: 'motif', label: 'Motif, colors and design ideas', type: 'textarea', required: false },
+        INSPIRATION,
       ],
     },
   ],

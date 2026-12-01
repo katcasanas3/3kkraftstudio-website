@@ -485,3 +485,23 @@ body.has-bar { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
 /* items sit flat inside the card (no box-in-a-box) */
 .item-page { border: 0; border-radius: 0; padding: 0; background: transparent; }
 .actionbar { background: rgba(255, 251, 239, .97); }
+
+/* ---------- product icons ---------- */
+.tile__icon { display: block; width: 40px; height: 40px; margin-bottom: -2px; }
+.tile__icon svg { display: block; }
+.tile { justify-content: flex-start; }
+.tile__price { margin-top: auto; }
+.item-page__head { align-items: center; }
+.item-page__head h3 { flex: 1; }
+.item-page__icon { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--bg); }
+.autofill-note {
+  margin: 0; padding: 10px 12px; border-radius: var(--radius-sm);
+  background: var(--accent-soft); color: var(--ink); font-size: .875rem;
+}
+.autofill-note::before { content: "✨ "; }
+.shipping-note {
+  margin: 6px 0 0; padding: 12px 14px 12px 40px; position: relative;
+  border-radius: var(--radius-sm); background: #F2F7EA; border: 1px solid #DCE6C6;
+  font-size: .9rem; line-height: 1.5; color: var(--ink);
+}
+.shipping-note::before { content: "📍"; position: absolute; left: 13px; top: 11px; }

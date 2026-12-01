@@ -75,11 +75,12 @@
 
   function requiredMsg(f) {
     if (f.error) return f.error;
-    const l = f.label.charAt(0).toLowerCase() + f.label.slice(1); // keeps "Facebook", "TikTok"
+    // Generic wording that reads well for any label (the label sits right above the message).
     if (f.type === 'design') return 'Please choose a design.';
-    if (f.type === 'select' || f.type === 'radio') return 'Please choose ' + l + '.';
-    if (f.type === 'file') return 'Please upload ' + l + '.';
-    return 'Please enter ' + l + '.';
+    if (f.type === 'select' || f.type === 'radio') return 'Please choose one.';
+    if (f.type === 'date') return 'Please choose a date.';
+    if (f.type === 'file') return 'Please add a file.';
+    return 'Please fill this in.';
   }
 
   /* Field wrapper: label/legend + hint + control + error message. */
@@ -513,6 +514,7 @@
       const tile = h('label', { class: 'tile', for: cbId },
         checkbox,
         h('span', { class: 'tile__check', 'aria-hidden': 'true' }),
+        window.orderIcon ? h('span', { class: 'tile__icon' }, window.orderIcon(p, 40)) : null,
         h('span', { class: 'tile__name' }, p.name),
         h('span', { class: 'tile__price' }, priceLabel(p)));
       grid.append(tile);
@@ -550,8 +552,11 @@
       const entry = { p, checkbox, qtyInput, fields: [] };
       const page = h('div', { class: 'item-page', hidden: true, 'data-product': p.id },
         h('div', { class: 'item-page__head' },
+          window.orderIcon ? h('span', { class: 'item-page__icon' }, window.orderIcon(p, 36)) : null,
           h('h3', null, p.name),
           h('span', { class: 'item-page__price' }, priceLabel(p))),
+        h('p', { class: 'autofill-note', hidden: true, role: 'status' },
+          'We filled in some details from your other items. Change them if they\'re different.'),
         qtyField.el);
       const active = () => checkbox.checked;
       register(qtyField, p.name + ': quantity', active);
@@ -694,9 +699,9 @@
   function renderCustomer() {
     const mount = $('customer-fields');
     const defs = [
-      { id: 'fullName', label: 'Full name', type: 'text', required: true, autocomplete: 'name', autocapitalize: 'words' },
+      { id: 'fullName', label: 'Full name', type: 'text', required: true, autocomplete: 'name', autocapitalize: 'words', error: 'Please enter your full name.' },
       {
-        id: 'contact', label: 'Contact number', type: 'tel', required: true, autocomplete: 'tel', placeholder: '0917 123 4567',
+        id: 'contact', label: 'Contact number', type: 'tel', required: true, autocomplete: 'tel', placeholder: '0917 123 4567', error: 'Please enter your contact number.',
         validate: (v) => {
           const d = v.replace(/[\s\-().]/g, '');
           if (/^(\+?63|0)9\d{9}$/.test(d)) return '';
@@ -704,8 +709,8 @@
           return 'Please enter a mobile number like 0917 123 4567.';
         },
       },
-      { id: 'address', label: 'Complete address', type: 'textarea', rows: 3, required: true, autocomplete: 'street-address', hint: 'House no., street, barangay, city or municipality, province, ZIP code.' },
-      { id: 'shipping', label: 'Shipping mode', type: 'radio', options: C.shippingOptions, required: true },
+      { id: 'address', label: 'Complete address', type: 'textarea', rows: 3, required: true, autocomplete: 'street-address', hint: 'House no., street, barangay, city or municipality, province, ZIP code.', error: 'Please enter your complete address.' },
+      { id: 'shipping', label: 'Shipping mode', type: 'radio', options: C.shippingOptions, required: true, error: 'Please choose a shipping mode.' },
     ];
     defs.forEach((f) => {
       const ctrl = buildField(f.id, f);
@@ -713,6 +718,10 @@
       mount.append(ctrl.el);
       register(ctrl, f.label);
     });
+    if (C.shippingNote) {
+      // Shown right under the shipping choices, so customers see it while picking.
+      customer.shipping.el.append(h('p', { class: 'shipping-note' }, C.shippingNote));
+    }
 
     $('qr').src = C.payment.qrImage;
     $('qr').alt = C.payment.qrAlt;
@@ -733,6 +742,36 @@
 
   const selectedEntries = () => selectedItems().map((it) => it.e);
 
+  /* ---- auto-fill: details typed once (groom, bride, wedding date) are
+     copied into the same empty fields of the customer's other items. ---- */
+  const SHARED_IDS = ['groom', 'bride', 'date'];
+  const shared = {}; // field id → latest value the customer typed
+
+  form.addEventListener('input', (e) => {
+    if (e.target.dataset) delete e.target.dataset.autofilled; // the customer owns this value now
+    const m = /__([A-Za-z]+)$/.exec(e.target.id || '');
+    if (m && SHARED_IDS.includes(m[1])) shared[m[1]] = e.target.value.trim();
+  });
+
+  function autofill(entry) {
+    let filled = false;
+    entry.fields.forEach(({ f, ctrl }) => {
+      const input = ctrl.focus && ctrl.focus();
+      if (!input || !('value' in input) || input.type === 'file') return;
+      // refresh earlier auto-filled values too, in case the customer changed them since
+      if (input.value.trim() && !input.dataset.autofilled) return;
+      let v = '';
+      if (SHARED_IDS.includes(f.id)) v = shared[f.id] || '';
+      else if (f.prefill === 'couple' && shared.groom && shared.bride) v = shared.groom + ' & ' + shared.bride;
+      if (v && v !== input.value) {
+        input.value = v;
+        input.dataset.autofilled = '1';
+      }
+      if (input.dataset.autofilled) filled = true;
+    });
+    entry.page.querySelector('.autofill-note').hidden = !filled;
+  }
+
   function render() {
     stepEls.forEach((el, i) => { el.hidden = i !== step; });
     $('intro').hidden = step !== 0;
@@ -749,6 +788,7 @@
     if (step === 1) {
       item = Math.max(0, Math.min(item, sel.length - 1));
       products.forEach((e) => { e.page.hidden = e !== sel[item]; });
+      if (sel[item]) autofill(sel[item]);
       $('item-count').textContent = 'Item ' + (item + 1) + ' of ' + sel.length;
       $('item-chips').replaceChildren(...sel.map((e, i) => h('button', {
         type: 'button',
