@@ -171,9 +171,9 @@ window.ORDER_CONFIG = {
       ],
     },
     {
-      id: 'thank-you-card', name: 'Thank you card', price: 10,
+      id: 'thank-you-tag', name: 'Thank you tag', price: 10,
       fields: [ // TODO confirm fields
-        { id: 'names', label: 'Names on the card', type: 'text', required: true, placeholder: 'e.g. Juan & Maria', prefill: 'couple' },
+        { id: 'names', label: 'Names on the tag', type: 'text', required: true, placeholder: 'e.g. Juan & Maria', prefill: 'couple' },
         { id: 'date', label: 'Wedding date', type: 'date', required: true, error: 'Please choose the wedding date.' },
         INSPIRATION,
         { id: 'message', label: 'Message', type: 'textarea', required: false, hint: 'Leave blank to use our standard thank-you message.' },

@@ -53,10 +53,13 @@
       <path d="M15.5 11.5c1.2-1.6 2.8-1.6 2.6 0-.2 1.5 1.4 1.1 2.1-.2.8 1.3 2 1.4 3 0M18 15.5c1-1.4 2.5-1.4 2.3 0-.2 1.3 1.3 1 2-.2.7 1.2 2 1.3 3 0 .8 1 2 1 3 0"/>
       <circle cx="24" cy="25" r="6" fill="#F6D46B"/>
       <path d="M17.5 35h13M20.5 38.5h7"/>`,
-    'thank-you-card': `
-      <rect x="12" y="6" width="24" height="36" rx="2.5" fill="${T.blush}"/>
-      ${heart(24, 19.5, 4, '#fff')}
-      <path d="M18 30h12M20 34.5h8"/>`,
+    // Gift tag with clipped corners, eyelet, ribbon and "thank you" script (as on the real product)
+    'thank-you-tag': `
+      <path d="M16 13l4-5h8l4 5v29a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 16 42z" fill="${T.sage}"/>
+      <circle cx="24" cy="12.5" r="2" fill="#fff"/>
+      <path d="M24 10.5c-2-3.5-6-5-9-3.5M24 10.5c3-2.5 7.5-3 10-1" stroke="#3E7A55"/>
+      <circle cx="24" cy="22" r="4.2" fill="#fff"/>
+      <path d="M19.5 31c1-1.6 2.4-1.6 2.2 0-.2 1.4 1.3 1 2-.2.7 1.2 1.9 1.3 2.8 0 .6 1 1.6 1 2.3 0M20.5 36h7"/>`,
     'wedding-fan': `
       <path d="M24 37L6.8 19.7A24.4 24.4 0 0 1 41.2 19.7z" fill="${T.sun}"/>
       <path d="M24 37L13.5 14M24 37l0-25.5M24 37l10.5-23"/>
