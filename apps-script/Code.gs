@@ -156,7 +156,7 @@ function itemDetails_(items, saved) {
 }
 
 function buildRow_(d, saved, folder) {
-  const inv = d.items.filter((it) => it.quoteOnly).reduce((s, it) => s + it.qty, 0);
+  const inv = d.items.filter((it) => it.id === 'invitation').reduce((s, it) => s + it.qty, 0);
   const row = HEADERS.map(() => '');
   const set = (h, v) => { row[COL[h] - 1] = v; };
   set('Timestamp', new Date(d.submittedAt || Date.now()));
@@ -206,7 +206,7 @@ function sendEmail_(d, saved, folder) {
     itemBlocks +
     '<p style="margin-top:22px;font-size:15px"><b>Estimated subtotal:</b> ' + peso(d.subtotal) +
     '<br><b>50% downpayment:</b> ' + peso(d.downpayment) +
-    (d.hasQuoteItems ? '<br><i>Invitation still needs a quote.</i>' : '') + '</p>' +
+    (d.hasQuoteItems ? '<br><i>Some items still need a quote.</i>' : '') + '</p>' +
     '<p><b>Proof of payment:</b> ' + ((saved.proof || []).map(link).join(', ') || 'none uploaded') + '</p>' +
     (d.notes ? '<p><b>Notes:</b><br>' + nl(d.notes) + '</p>' : '') +
     '<p><a href="' + esc(folder.getUrl()) + '">Open all files for this order in Google Drive</a></p>' +
@@ -214,7 +214,7 @@ function sendEmail_(d, saved, folder) {
 
   MailApp.sendEmail({
     to: OWNER_EMAIL,
-    subject: 'New order ' + d.orderId + ' - ' + d.customer.fullName + (d.hasQuoteItems ? ' (invitation quote needed)' : ''),
+    subject: 'New order ' + d.orderId + ' - ' + d.customer.fullName + (d.hasQuoteItems ? ' (quote needed)' : ''),
     htmlBody: html,
     name: BUSINESS_NAME + ' Order Form',
   });

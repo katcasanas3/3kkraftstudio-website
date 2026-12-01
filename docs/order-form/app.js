@@ -500,7 +500,7 @@
 
   /* ------------------------------------------------------------ products */
   function priceLabel(p) {
-    if (p.quoteOnly) return 'Quote · min. ' + (p.min || 1) + ' pcs';
+    if (p.quoteOnly) return p.min > 1 ? 'Quote · min. ' + p.min + ' pcs' : 'Price on request';
     return peso(p.price) + ' each';
   }
 
@@ -667,6 +667,13 @@
     return { items, subtotal, downpayment: Math.round(subtotal * (C.downpaymentRate || 0.5) * 100) / 100, hasQuote: items.some((it) => it.p.quoteOnly) };
   }
 
+  // "invitation to be quoted", "others to be quoted", or "2 items to be quoted"
+  function quoteText(items) {
+    const q = items.filter((it) => it.p.quoteOnly);
+    if (q.length === 1) return q[0].p.name.replace(/^Wedding /, '').toLowerCase() + ' to be quoted';
+    return q.length + ' items to be quoted';
+  }
+
   function updateTotals() {
     const t = totals();
     const lines = $('summary-lines');
@@ -682,7 +689,7 @@
     $('bar-subtotal').textContent = t.items.length ? peso(t.subtotal) : '₱0';
     $('bar-meta').textContent = !t.items.length
       ? 'Tap the items you need'
-      : (t.subtotal ? '50% DP ' + peso(t.downpayment) : '') + (t.hasQuote ? (t.subtotal ? ' · ' : '') + 'invitation to be quoted' : '');
+      : (t.subtotal ? '50% DP ' + peso(t.downpayment) : '') + (t.hasQuote ? (t.subtotal ? ' · ' : '') + quoteText(t.items) : '');
     $('bar-count').textContent = t.items.length ? t.items.length + ' item' + (t.items.length === 1 ? '' : 's') + ($('bar-meta').textContent ? ' ·' : '') : '';
 
     // Only invitation (quote) selected → nothing to pay yet, proof not required.

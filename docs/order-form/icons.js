@@ -72,6 +72,12 @@
       <path d="M17 36V23a7 7 0 0 1 14 0v13z" fill="${T.pink}"/>
       <path d="M20.5 36V24.5a3.5 3.5 0 0 1 7 0V36z" fill="${T.sage}"/>
       <path d="M5 27.5l19 10 19-10V40H5z" fill="#E6DDF3"/>`,
+    // "Others": a blank card with a plus, for anything not listed
+    'others': `
+      <rect x="9" y="8" width="30" height="32" rx="3" fill="${T.aqua}"/>
+      <circle cx="24" cy="24" r="7.5" fill="#fff"/>
+      <path d="M24 20v8M20 24h8"/>
+      <path d="M37 5.5v4M35 7.5h4M11.5 38.5v3M10 40h3"/>`,
   };
 
   /* Returns an <svg> element for a product, or null. */

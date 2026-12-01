@@ -92,7 +92,7 @@ window.ORDER_CONFIG = {
      quoteOnly: true  → shows "To be quoted" and is not added to the total.
      ------------------------------------------------------------------ */
   products: [
-    // Shown in this order (alphabetical). Keep new products in alphabetical order too.
+    // Shown in this order: alphabetical, with "Others" always last.
     {
       id: 'vow-booklet', name: 'Customized vow booklet', price: 150,
       fields: [
@@ -192,6 +192,17 @@ window.ORDER_CONFIG = {
         ...COUPLE,
         { id: 'venue', label: 'Ceremony and reception venue', type: 'text', required: true },
         { id: 'motif', label: 'Motif, colors and design ideas', type: 'textarea', required: false },
+        INSPIRATION,
+      ],
+    },
+    {
+      // Catch-all for anything not listed above. Priced by quote, like the invitation.
+      id: 'others', name: 'Others', price: null, quoteOnly: true,
+      fields: [
+        { id: 'item', label: 'What item do you need?', type: 'text', required: true, placeholder: 'e.g. welcome sign, seating chart, stickers',
+          error: 'Please tell us what item you need.' },
+        ...COUPLE,
+        { id: 'details', label: 'Details', type: 'textarea', required: false, hint: 'Size, colors, wording, or anything else we should know.' },
         INSPIRATION,
       ],
     },
