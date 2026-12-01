@@ -2,17 +2,56 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>3K Kraft Studio</title>
-  <!-- Temporary homepage: sends visitors to the order form.
-       Replace this file with the real homepage later. -->
-  <meta http-equiv="refresh" content="0; url=/order-form/">
-  <link rel="canonical" href="https://3kkraftstudio.com/order-form/">
+  <meta name="theme-color" content="#FFFBEF">
   <link rel="icon" href="/order-form/assets/logo.png" type="image/png">
-  <script>location.replace('/order-form/');</script>
-  <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#FFFBEF;font:16px system-ui,sans-serif;color:#3A2E33}a{color:#D42A63}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500&family=Nunito:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="/home.css">
+  <!-- Products, prices and icons come from the order form, so both pages always match. -->
+  <script src="/order-form/products.js" defer></script>
+  <script src="/order-form/icons.js" defer></script>
+  <script src="/order-form/shared.js" defer></script>
+  <script src="/home.js" defer></script>
 </head>
 <body>
-  <p>Taking you to our <a href="/order-form/">order form</a>…</p>
+  <header class="hero">
+    <img class="hero__logo" src="/order-form/assets/logo.png" alt="3K Kraft Studio" width="270" height="120">
+    <h1>Custom wedding stationery, handmade in Taytay, Rizal</h1>
+    <div class="dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <p class="hero__lead">Invitations, envelopes, tags and keepsakes, made to match your wedding.</p>
+    <div class="hero__actions">
+      <a class="btn" href="/order-form/">Start your order</a>
+      <a class="btn btn--ghost" href="https://m.me/3kkraftstudio" target="_blank" rel="noopener">Message us</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="products" aria-labelledby="products-title">
+      <div class="wrap">
+        <h2 id="products-title">Our products</h2>
+        <p class="section__lead">Tap any item to start an order with it.</p>
+        <div class="ptiles" id="product-tiles"></div>
+        <noscript><p class="section__lead">See all our products in the <a href="/order-form/">order form</a>.</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <img src="/order-form/assets/logo.png" alt="" width="108" height="48" class="footer__logo">
+      <p>📍 Taytay, Rizal, Philippines</p>
+      <p class="footer__links">
+        <a href="https://www.facebook.com/3kkraftstudio/" target="_blank" rel="noopener">Facebook</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://www.tiktok.com/@3kkraftstudio" target="_blank" rel="noopener">TikTok</a>
+        <span aria-hidden="true">·</span>
+        <a href="/order-form/">Order form</a>
+      </p>
+      <p class="footer__copy">© <span id="year">2026</span> 3K Kraft Studio</p>
+    </div>
+  </footer>
 </body>
 </html>
