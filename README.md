@@ -1,14 +1,18 @@
-# Wedding stationery order form
+# 3K Kraft Studio website
 
-This is a single-page order form. Each order lands in **your email** and as a **new row in a Google Sheet**. Every uploaded photo and proof of payment is saved in **Google Drive**, one folder per order. It costs nothing to run.
+Live at **https://3kkraftstudio.com/order-form/**. The site is a single-page order form for now. Each order lands in **your email** and as a **new row in a Google Sheet**. Every uploaded photo and proof of payment is saved in **Google Drive**, one folder per order. It costs nothing to run.
 
 ```
-index.html     the page
-products.js    ← EDIT THIS: products, prices, fields, payment text, QR image, script URL
-styles.css     colours and fonts (brand tokens at the top)
-app.js         form logic (no need to touch)
-assets/        logo, QR code, design preview images
-apps-script/Code.gs   the code that receives orders (pasted into Google)
+docs/                      everything that gets published (GitHub Pages serves this folder)
+  index.html               temporary homepage (sends visitors to /order-form/)
+  order-form/
+    index.html             the order form page
+    products.js            ← EDIT THIS: products, prices, fields, payment text, QR image, script URL
+    styles.css             colours and fonts (brand tokens at the top)
+    app.js                 form logic (no need to touch)
+    assets/                logo, QR code, fonts, design preview images
+apps-script/Code.gs        the code that receives orders (pasted into Google, not published)
+
 ```
 
 ## Everyday edits (all in `products.js`)
@@ -18,13 +22,13 @@ apps-script/Code.gs   the code that receives orders (pasted into Google)
 | Hide a product | Put `//` in front of each line of its `{ ... }` block |
 | Add or change a field | Edit that product's `fields:` list (field types are listed at the top of the file) |
 | Link to a Canva design catalogue | Add `link: { url: '…', text: 'See designs' }` to a field (as on money envelope and vow booklet) |
-| Add tappable design choices | Edit `DESIGNS` at the top. Put preview photos in `assets/designs/` and set `image: 'assets/designs/name.jpg'` |
+| Add tappable design choices | Edit `DESIGNS` at the top. Put preview photos in `docs/order-form/assets/designs/` and set `image: '/order-form/assets/designs/name.jpg'` |
 | Per-item notes box | `itemNote` changes its wording. Set it to `null` to remove it from every item |
 | Change payment wording | Edit `payment.instructions` |
-| Swap the QR code | Save it as `assets/qr.png` and set `payment.qrImage: 'assets/qr.png'` |
-| Swap the logo | Save it in `assets/` and set `logo.src` |
+| Swap the QR code | Save it as `docs/order-form/assets/qr.png` and set `payment.qrImage: '/order-form/assets/qr.png'` |
+| Swap the logo | Save it in `docs/order-form/assets/` and set `logo.src` |
 | Brand colours | Edit the variables at the top of `styles.css` |
-| Heading font | Put `NaughtyMonster-Regular.woff2` (or `.otf` / `.ttf`) in `assets/fonts/`. Until then, headings use Fredoka. Check that your font licence covers website use. |
+| Heading font | Put `NaughtyMonster-Regular.woff2` (or `.otf` / `.ttf`) in `docs/order-form/assets/fonts/`. Until then, headings use Fredoka. Check that your font licence covers website use. |
 
 ## How customers move through the form
 1. **Items:** tap tiles to pick products.
@@ -52,12 +56,13 @@ Fields still marked `// TODO confirm` are placeholders. Check them before going 
 
 > After editing `Code.gs` later, go to **Deploy → Manage deployments → ✏️ → Version: New version → Deploy**. That keeps the same URL.
 
-### 3. Put the page on your domain
-**Netlify (simplest):**
-1. Sign up at netlify.com, then go to **Add new site → Deploy manually** and drag this whole folder in (you can leave out `apps-script/` and `README.md`).
-2. **Domain management → Add a domain**: enter your domain or a subdomain like `order.yourdomain.com`, then add the DNS record Netlify shows you at your domain registrar. HTTPS turns on automatically.
+### 3. Publishing (GitHub Pages)
+The repository `katcasanas3/3kkraftstudio-website` publishes the `docs/` folder automatically. **Every push to `main` goes live in about a minute.** You can watch progress under the repository's **Actions** tab.
 
-Cloudflare Pages works the same way and is just as good.
+- Custom domain: **3kkraftstudio.com** (repository **Settings → Pages**), with **Enforce HTTPS** on.
+- GoDaddy DNS: four **A** records for `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, and **CNAME** `www` → `katcasanas3.github.io`.
+- To undo a change, revert the commit and push. The previous version is republished.
+- When the real homepage is ready, replace `docs/index.html`. The form stays at `/order-form/`.
 
 ### 4. Test before sharing the link
 - Place a test order with a few photos. Check that the email arrives, the Sheet has a new row, and the Drive folder has the files.
