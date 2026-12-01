@@ -1,0 +1,4 @@
+# Netlify settings. Only the "site" folder is published;
+# apps-script/ and README.md stay private in the repository.
+[build]
+  publish = "site"

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Order Form</title>
+  <meta name="description" content="Order custom wedding stationery: invitations, cards, envelopes, fans and vow booklets.">
+  <meta name="theme-color" content="#FFFBEF">
+  <link rel="icon" href="/order-form/assets/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500&family=Nunito:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="/order-form/styles.css">
+  <script src="/order-form/products.js" defer></script>
+  <script src="/order-form/app.js" defer></script>
+</head>
+<body class="has-bar">
+  <header class="brand">
+    <img id="logo" class="brand__logo" src="/order-form/assets/logo.png" alt="3K Kraft Studio" width="216" height="96">
+  </header>
+
+  <main class="wrap">
+    <section id="order-view">
+      <div class="intro" id="intro">
+        <h1>Order form</h1>
+        <div class="brand-dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <p>Four quick steps. We'll confirm everything with you before we print.</p>
+      </div>
+
+      <p id="preview-banner" class="banner" hidden>
+        <strong>Preview mode.</strong> Orders are not sent anywhere yet. Add your Apps Script URL in <code>products.js</code> to go live.
+      </p>
+      <noscript><p class="banner">Please turn on JavaScript to use this order form.</p></noscript>
+
+      <div class="form-card">
+      <nav class="progress" aria-label="Order steps">
+        <div class="progress__track" aria-hidden="true"><div class="progress__fill" id="progress-fill"></div></div>
+        <ol class="progress__list">
+          <li><button type="button" class="progress__btn"><span class="progress__n">1</span><span class="progress__label">Items</span></button></li>
+          <li><button type="button" class="progress__btn"><span class="progress__n">2</span><span class="progress__label">Details</span></button></li>
+          <li><button type="button" class="progress__btn"><span class="progress__n">3</span><span class="progress__label">Your info</span></button></li>
+          <li><button type="button" class="progress__btn"><span class="progress__n">4</span><span class="progress__label">Pay</span></button></li>
+        </ol>
+      </nav>
+
+      <form id="order-form" novalidate>
+        <!-- STEP 1 -->
+        <section class="step" data-step="0" aria-labelledby="h-items">
+          <h2 id="h-items" tabindex="-1">What would you like?</h2>
+          <p class="step__lead">Tap everything you need. You'll add the details next.</p>
+          <div class="field" id="products-field" data-key="products">
+            <div id="product-grid" class="tiles"></div>
+            <p class="field-error" id="products-err"></p>
+          </div>
+        </section>
+
+        <!-- STEP 2 -->
+        <section class="step" data-step="1" aria-labelledby="h-details" hidden>
+          <h2 id="h-details" tabindex="-1">Item details</h2>
+          <p class="step__lead" id="item-count" aria-live="polite"></p>
+          <div id="item-chips" class="chips"></div>
+          <div id="item-pages"></div>
+        </section>
+
+        <!-- STEP 3 -->
+        <section class="step" data-step="2" aria-labelledby="h-info" hidden>
+          <h2 id="h-info" tabindex="-1">Your details</h2>
+          <p class="step__lead">Where should we send your order?</p>
+          <div id="customer-fields" class="stack"></div>
+        </section>
+
+        <!-- STEP 4 -->
+        <section class="step" data-step="3" aria-labelledby="h-review" hidden>
+          <h2 id="h-review" tabindex="-1">Review &amp; pay</h2>
+          <div class="summary">
+            <ul id="summary-lines" class="summary__lines"></ul>
+            <dl class="summary__totals">
+              <div><dt>Estimated subtotal</dt><dd id="sum-subtotal">₱0</dd></div>
+              <div class="summary__dp"><dt>50% downpayment</dt><dd id="sum-dp">₱0</dd></div>
+            </dl>
+            <p id="total-note" class="summary__note"></p>
+          </div>
+
+          <h3 class="sub">Downpayment</h3>
+          <div class="payment">
+            <img id="qr" class="payment__qr" src="" alt="" width="240" height="240" loading="lazy">
+            <ol id="pay-steps" class="payment__steps"></ol>
+          </div>
+          <p id="no-payment-note" class="banner banner--soft" hidden>No payment needed yet. We'll send your invitation quote first.</p>
+          <div id="proof-mount"></div>
+
+          <div class="field notes" data-key="notes">
+            <label class="field__label" for="notes">Notes <span class="optional">(optional)</span></label>
+            <p class="field__hint" id="notes-hint">Special requests, deadlines or questions.</p>
+            <textarea id="notes" name="notes" rows="3" aria-describedby="notes-hint"></textarea>
+          </div>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+        </section>
+      </form>
+      </div>
+    </section>
+
+    <section id="done-view" class="done" hidden tabindex="-1" aria-labelledby="done-title">
+      <div class="done__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h1 id="done-title"></h1>
+      <p id="done-message" class="done__message"></p>
+      <p class="done__ref">Order reference <strong id="done-ref"></strong></p>
+      <p class="done__hint">Take a screenshot of this page for your records.</p>
+      <button type="button" id="again-btn" class="btn btn--ghost">Place another order</button>
+    </section>
+  </main>
+
+  <div id="actionbar" class="actionbar">
+    <div class="actionbar__inner">
+      <div class="actionbar__total">
+        <span class="actionbar__amount" id="bar-subtotal">₱0</span>
+        <span class="actionbar__meta"><span id="bar-count"></span> <span id="bar-meta"></span></span>
+      </div>
+      <div class="actionbar__btns">
+        <button type="button" id="back-btn" class="btn btn--ghost actionbar__back" hidden>Back</button>
+        <button type="button" id="next-btn" class="btn actionbar__next">
+          <span class="spinner" aria-hidden="true"></span>
+          <span class="btn__label">Next</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
