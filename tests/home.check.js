@@ -13,7 +13,7 @@ async (page) => {
   const errs = []; p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(BASE + '/');
   expect('stays on the homepage (no redirect)', new URL(p.url()).pathname === '/', p.url());
-  const h1 = await p.textContent('h1').catch(() => null);
+  const h1 = await p.textContent('h1').then((t) => t.replace(/ /g, ' ')).catch(() => null);
   expect('h1 headline', h1 && h1.trim() === 'All your wedding paper, in one place 🤍', h1);
   const heroLinks = await p.$$eval('.hero a', (a) => a.map((x) => x.getAttribute('href'))).catch(() => []);
   expect('hero order button', heroLinks.includes('/order-form/'), heroLinks);
@@ -51,7 +51,7 @@ async (page) => {
     // No repetition: location only in the hero and footer; turnaround and rush once each.
     const all = await q.innerText('body');
     const count = (s) => all.split(s).length - 1;
-    expect('"Taytay" appears twice (hero + footer)', count('Taytay') === 2, count('Taytay'));
+    expect('"Taytay" appears once (footer only)', count('Taytay') === 1, count('Taytay'));
     expect('"3–7 days" appears once', count('3–7 days') === 1, count('3–7 days'));
     expect('rush mentioned once', count('ush orders') === 1, count('ush orders'));
     expect('"Start your order" appears twice (hero + closing)', count('Start your order') === 2, count('Start your order'));
@@ -129,6 +129,48 @@ async (page) => {
     expect('homepage tiles without shared.js', n === 12, n);
     expect('no page errors without shared.js (home)', e2.length === 0, e2);
     await c.close();
+  }
+
+  // ---- Restyle: elegant hero, playful sections, animation ----
+  {
+    const c = await browser.newContext({ viewport: { width: 375, height: 812 } });
+    const q = await c.newPage();
+    const e3 = []; q.on('pageerror', (e) => e3.push(e.message));
+    await q.goto(BASE + '/');
+    expect('hero accent "in one place"', (await q.textContent('.hero h1 em').catch(() => null)) === 'in one place', await q.textContent('.hero h1 em').catch(() => null));
+    expect('hero wavy line', await q.isVisible('.hero .wave'), false);
+    expect('services band has no card boxes', await q.$eval('#services .scard', (e) => getComputedStyle(e).borderTopWidth === '0px' && getComputedStyle(e).backgroundColor === 'rgba(0, 0, 0, 0)'), 'boxed');
+    expect('product tiles are colour-tinted', new Set(await q.$$eval('.ptile', (t) => t.map((x) => getComputedStyle(x).backgroundColor))).size >= 5, 'not tinted');
+    const ctaBg = await q.$eval('.cta', (e) => getComputedStyle(e).backgroundColor);
+    expect('closing band is button pink', ctaBg === 'rgb(212, 42, 99)', ctaBg);
+    // reveal-on-scroll: sections start hidden only when JS is on, and show once scrolled to
+    const before = await q.$eval('#products', (e) => e.classList.contains('reveal') && !e.classList.contains('in'));
+    expect('products waits to reveal', before, before);
+    await q.$eval('#products', (e) => e.scrollIntoView());
+    await q.waitForTimeout(900);
+    const after = await q.$eval('#products', (e) => e.classList.contains('in') && getComputedStyle(e).opacity === '1');
+    expect('products revealed after scroll', after, after);
+    expect('no overflow (restyle 375)', !(await q.evaluate(() => document.documentElement.scrollWidth > innerWidth)), 'overflow');
+    await q.setViewportSize({ width: 320, height: 700 });
+    expect('no overflow (restyle 320)', !(await q.evaluate(() => document.documentElement.scrollWidth > innerWidth)), 'overflow');
+    expect('no page errors (restyle)', e3.length === 0, e3);
+    await c.close();
+
+    // reduced motion: everything visible immediately, no animations
+    const c2 = await browser.newContext({ viewport: { width: 375, height: 812 }, reducedMotion: 'reduce' });
+    const q2 = await c2.newPage();
+    await q2.goto(BASE + '/');
+    const hidden = await q2.$$eval('main section', (s) => s.filter((x) => getComputedStyle(x).opacity !== '1').length);
+    expect('reduced motion: nothing hidden', hidden === 0, hidden);
+    await c2.close();
+
+    // no JS: sections never hidden by the reveal styles
+    const c3 = await browser.newContext({ viewport: { width: 375, height: 812 }, javaScriptEnabled: false });
+    const q3 = await c3.newPage();
+    await q3.goto(BASE + '/');
+    const hid3 = await q3.$$eval('#how, #products, .cta', (s) => s.filter((x) => getComputedStyle(x).opacity !== '1').length);
+    expect('no-JS: sections fully visible', hid3 === 0, hid3);
+    await c3.close();
   }
 
   // ---- later tasks append their checks below ----

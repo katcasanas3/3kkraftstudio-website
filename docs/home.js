@@ -17,8 +17,9 @@
 
   /* One tile per product: icon, name, price. Tapping opens the order form with it picked. */
   function renderProducts(mount) {
-    C.products.forEach((p) => {
+    C.products.forEach((p, i) => {
       const a = el('a', 'ptile');
+      a.style.setProperty('--i', i); // staggers the pop-in animation
       a.href = '/order-form/?item=' + encodeURIComponent(p.id);
       const icon = window.orderIcon && window.orderIcon(p, 48);
       if (icon) { const wrap = el('span', 'ptile__icon'); wrap.append(icon); a.append(wrap); }
@@ -94,5 +95,23 @@
     renderServices($('service-cards'));
   }
   renderGallery($('gallery-grid'));
+
+  /* Scroll reveal: sections below the fold fade up as they come into view.
+     Skipped for reduced-motion users and browsers without IntersectionObserver;
+     sections already on screen are left alone so nothing flickers. */
+  (function reveal() {
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    document.querySelectorAll('main > section').forEach((s) => {
+      if (s.getBoundingClientRect().top < innerHeight) return; // already visible
+      s.classList.add('reveal');
+      io.observe(s);
+    });
+  })();
   $('year').textContent = new Date().getFullYear();
 })();
