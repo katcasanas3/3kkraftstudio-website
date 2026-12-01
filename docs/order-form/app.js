@@ -734,6 +734,7 @@
     $('qr').alt = C.payment.qrAlt;
     $('pay-steps').replaceChildren(...C.payment.instructions.map((s) => h('li', null, s)));
     $('total-note').textContent = C.totalNote;
+    document.querySelectorAll('[data-production-note]').forEach((el) => { el.textContent = C.productionNote || ''; el.hidden = !C.productionNote; });
 
     proofCtrl = fileField('proof', { label: 'Proof of payment', required: !!C.payment.proofRequired, multiple: true, accept: 'image/*,application/pdf', hint: 'Upload a screenshot of your payment confirmation.' });
     $('proof-mount').append(proofCtrl.el);

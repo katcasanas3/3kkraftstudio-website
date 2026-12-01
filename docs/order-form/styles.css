@@ -505,3 +505,10 @@ body.has-bar { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
   font-size: .9rem; line-height: 1.5; color: var(--ink);
 }
 .shipping-note::before { content: "📍"; position: absolute; left: 13px; top: 11px; }
+.production-note {
+  margin: 0 0 18px; padding: 12px 14px 12px 40px; position: relative;
+  border-radius: var(--radius-sm); background: #FFF6E0; border: 1px solid #FBE3A6;
+  font-size: .9rem; line-height: 1.5; color: var(--ink);
+}
+.production-note::before { content: "⏳"; position: absolute; left: 13px; top: 11px; }
+.summary + .production-note { margin-top: 14px; }

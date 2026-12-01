@@ -72,6 +72,7 @@ window.ORDER_CONFIG = {
 
   shippingOptions: ['J&T', 'Lalamove'],
   shippingNote: "We're located in Taytay, Rizal. The shipping fee varies depending on your location and is shouldered by you. We'll tell you the exact amount once your order is ready for delivery.",
+  productionNote: "Production takes 3–7 days depending on quantity, so please plan ahead. Need it sooner? We accept rush orders, subject to availability.",
 
   /* An optional notes box is added to the end of every item. Set to null to remove it. */
   itemNote: { label: 'Notes for this item', hint: 'Anything else we should know about this item?' },
