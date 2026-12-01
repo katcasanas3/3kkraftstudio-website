@@ -81,3 +81,28 @@ a { color: var(--accent); }
 .footer__copy { font-size: .85rem; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+
+/* services */
+.scards { display: grid; gap: 12px; }
+@media (min-width: 640px) { .scards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .scards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.scard { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 18px; box-shadow: 0 6px 18px rgba(58, 46, 51, .06); }
+.scard__icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; background: var(--bg); margin-bottom: 12px; }
+.scard h3 { font-size: 1.3rem; margin-bottom: 6px; }
+.scard p { color: var(--muted); font-size: .95rem; }
+
+/* how it works */
+.how { list-style: none; margin: 0 auto; padding: 0; max-width: 760px; display: grid; gap: 12px; counter-reset: step; }
+@media (min-width: 640px) { .how { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .how { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; } }
+.how__step { position: relative; padding: 18px 18px 18px 70px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); counter-increment: step; }
+.how__step::before {
+  content: counter(step); position: absolute; left: 18px; top: 18px; width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 700; color: var(--ink); background: var(--blush);
+}
+.how__step:nth-child(2)::before { background: var(--sage); } .how__step:nth-child(3)::before { background: var(--aqua); }
+.how__step:nth-child(4)::before { background: var(--sun); } .how__step:nth-child(5)::before { background: var(--tangerine); }
+.how__step:nth-child(6)::before { background: var(--blush); }
+.how__step h3 { font-family: var(--font-body); font-weight: 700; font-size: 1rem; margin-bottom: 2px; }
+.how__step p { color: var(--muted); font-size: .925rem; }
+.center { text-align: center; margin-top: 28px; }

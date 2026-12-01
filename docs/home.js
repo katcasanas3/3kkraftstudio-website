@@ -24,6 +24,45 @@
     });
   }
 
-  if (C) renderProducts($('product-tiles'));
+  /* Small line icons for the service cards, in the same style as the product icons. */
+  const SERVICE_ICONS = {
+    design: '<path d="M10 38l4-12L32 8l8 8-18 18z" fill="#FBD5E2"/><path d="M28 12l8 8M10 38l12-4"/><path d="M39 30v6M36 33h6M33 40v3M31.5 41.5h3"/>',
+    rush: '<circle cx="24" cy="26" r="15" fill="#FEEDB0"/><path d="M24 17v9l6 4M20 6h8M24 6v5"/>',
+    shipping: '<path d="M5 14h24v20H5z" fill="#CFEDEC"/><path d="M29 20h8l6 7v7H29z" fill="#fff"/><circle cx="13" cy="36" r="3.5" fill="#fff"/><circle cx="36" cy="36" r="3.5" fill="#fff"/>',
+  };
+  function svgIcon(body) {
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 48 48'); s.setAttribute('width', 44); s.setAttribute('height', 44);
+    s.setAttribute('aria-hidden', 'true'); s.setAttribute('fill', 'none'); s.setAttribute('stroke', '#3A2E33');
+    s.setAttribute('stroke-width', '1.8'); s.setAttribute('stroke-linecap', 'round'); s.setAttribute('stroke-linejoin', 'round');
+    s.innerHTML = body;
+    return s;
+  }
+
+  /* Service cards. Invitation price and shipping options come from the order form settings. */
+  function renderServices(mount) {
+    const inv = C.products.find((p) => p.id === 'invitation');
+    const ship = C.shippingOptions || [];
+    const cards = [
+      { icon: svgIcon(SERVICE_ICONS.design), title: 'Custom designs', text: 'Send us your inspiration photos and we\'ll design around them.' },
+      { icon: inv && window.orderIcon ? window.orderIcon(inv, 44) : null, title: 'Wedding invitations',
+        text: 'Designed for your wedding and quoted per order.' + (inv ? ' ' + window.orderPriceLabel(inv) + '.' : '') },
+      { icon: svgIcon(SERVICE_ICONS.rush), title: 'Rush orders', text: 'Need it sooner? We accept rush orders, subject to availability.' },
+      { icon: svgIcon(SERVICE_ICONS.shipping), title: 'Shipping',
+        text: 'We ship from Taytay, Rizal via ' + ship.join(' or ') + '. The shipping fee depends on your location.' },
+    ];
+    cards.forEach((c) => {
+      const card = el('article', 'scard');
+      const ic = el('span', 'scard__icon');
+      if (c.icon) ic.append(c.icon);
+      card.append(ic, el('h3', null, c.title), el('p', null, c.text));
+      mount.append(card);
+    });
+  }
+
+  if (C) {
+    renderProducts($('product-tiles'));
+    renderServices($('service-cards'));
+  }
   $('year').textContent = new Date().getFullYear();
 })();

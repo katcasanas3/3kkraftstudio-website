@@ -35,6 +35,25 @@ async (page) => {
   expect('no page errors', errs.length === 0, errs);
   await ctx.close();
 
+  // ---- Task 3: services + how it works ----
+  {
+    const c = await browser.newContext({ viewport: { width: 375, height: 812 } });
+    const q = await c.newPage();
+    await q.goto(BASE + '/');
+    const cards = await q.$$eval('#services .scard', (s) => s.map((x) => ({ h: x.querySelector('h3').textContent.trim(), t: x.textContent })));
+    expect('4 service cards', cards.length === 4, cards.length);
+    expect('service headings', JSON.stringify(cards.map((x) => x.h)) === JSON.stringify(['Custom designs', 'Wedding invitations', 'Rush orders', 'Shipping']), cards.map((x) => x.h));
+    const invCard = cards.find((x) => x.h === 'Wedding invitations');
+    expect('invitation card price from config', invCard && invCard.t.includes('₱120') && invCard.t.includes('min. 5'), invCard && invCard.t);
+    const ship = cards.find((x) => x.h === 'Shipping');
+    const opts = await q.evaluate(() => window.ORDER_CONFIG.shippingOptions);
+    expect('shipping card lists options + Taytay', ship && opts.every((o) => ship.t.includes(o)) && ship.t.includes('Taytay, Rizal'), ship && ship.t);
+    const steps = await q.$$eval('#how .how__step h3', (s) => s.map((x) => x.textContent.trim()));
+    expect('how-it-works steps', JSON.stringify(steps) === JSON.stringify(['Choose your items', 'Add the details', 'Pay the 50% downpayment', 'We confirm everything', 'We make it (3–7 days)', 'We ship it']), steps);
+    expect('no overflow (services)', !(await q.evaluate(() => document.documentElement.scrollWidth > innerWidth)), 'overflow');
+    await c.close();
+  }
+
   // ---- later tasks append their checks below ----
 
   return { pass: failures.length === 0, failures };
