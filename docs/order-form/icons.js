@@ -20,33 +20,39 @@
       <rect x="13" y="5" width="22" height="38" rx="2.5" fill="${T.sage}"/>
       <path d="M19 12h10M24 17v0"/>
       <path d="M18 22h12M19.5 27h9M18 32h12M20.5 37h7"/>`,
+    // Tall, slim money envelope with line-art couple and "with love" script (as on the real product)
     'money-envelope': `
-      <rect x="5" y="12" width="38" height="25" rx="3" fill="${T.pink}"/>
-      <path d="M6 14l18 12.5L42 14"/>
-      <circle cx="24" cy="27" r="3.6" fill="#fff"/>`,
+      <rect x="13" y="4" width="22" height="40" rx="1.5" fill="${T.blush}"/>
+      <path d="M13 9.5h22"/>
+      <circle cx="29.5" cy="17" r="2.3"/>
+      <path d="M29.5 19.5c-1.6 2.6-1.4 5.6.3 7.6-1.4 4.6-4.2 8.6-8.6 11.6 4-.9 8-1.1 12.3-.7"/>
+      <path d="M16.5 26.5h5M16.8 31.5c1-1.6 2.4-1.6 2.2.2-.2 1.5 1.3 1 2-.2.7 1.2 1.9 1.3 2.8 0"/>`,
     'note-card': `
       <path d="M14 8l-4.5 3.2v30.3L14 38.5z" fill="#fff"/>
       <rect x="14" y="8" width="22" height="30.5" rx="2" fill="${T.aqua}"/>
       <path d="M19.5 18c2.5-2.5 6.5-2.5 9 0M20 24h8M21.5 28.5h5"/>`,
+    // Folded tent place card: capitals first name + script surname (as on the real product)
     'place-card': `
-      <path d="M8 31.5l-3 5h38l-3-5" fill="${T.silver}"/>
-      <rect x="8" y="17" width="32" height="14.5" rx="2" fill="${T.sun}"/>
-      <path d="M15 24.3h18"/>`,
+      <path d="M8 18l4-6h28l-1 6" fill="${T.silver}"/>
+      <path d="M8 18h31l2 18H6z" fill="${T.sun}"/>
+      <path d="M13 24.5h21"/>
+      <path d="M19 30.5c1-1.8 2.6-1.8 2.4 0-.2 1.6 1.4 1.1 2.1-.2.8 1.3 2 1.4 3 0 .7 1.2 1.8 1.2 2.6.2"/>`,
     'place-card-photo': `
-      <path d="M8 31.5l-3 5h38l-3-5" fill="${T.silver}"/>
-      <rect x="8" y="15" width="32" height="16.5" rx="2" fill="${T.tangerine}"/>
-      <rect x="12" y="18.5" width="9.5" height="9.5" rx="1.2" fill="#fff"/>
-      <path d="M12.5 27l3-3.2 2.2 2.2 1.6-1.6 2.2 2.6"/>
-      <path d="M25 21.5h10.5M25 25.5h7.5"/>`,
+      <path d="M8 18l4-6h28l-1 6" fill="${T.silver}"/>
+      <path d="M8 18h31l2 18H6z" fill="${T.tangerine}"/>
+      <rect x="11.5" y="21.5" width="9" height="10" rx="1" fill="#fff"/>
+      <path d="M12 31l2.8-3 2 2 1.4-1.4 2.3 2.4"/>
+      <path d="M24 25h12M24.5 30c1-1.6 2.3-1.6 2.1 0-.2 1.4 1.2 1 1.9-.2.7 1.2 1.8 1.2 2.5 0"/>`,
     'postcard': `
       <rect x="5" y="11" width="38" height="26" rx="2.5" fill="${T.aqua}"/>
       <rect x="32" y="15" width="7" height="8" rx="1" fill="#fff"/>
       <path d="M26 16v17M9.5 20h12M9.5 25h12M9.5 30h8M29.5 28h9.5M29.5 32h7"/>`,
+    // Portrait scratch card with rounded corners, script heading and a gold scratch circle
     'scratch-card': `
-      <rect x="5" y="12" width="38" height="24" rx="3" fill="${T.sage}"/>
-      <rect x="12" y="19" width="24" height="10" rx="5" fill="${T.silver}"/>
-      <path d="M17 26.5l3.5-5M22 26.5l3.5-5M27 26.5l3.5-5"/>
-      <path d="M38.5 7v4M36.5 9h4"/>`,
+      <rect x="11" y="5" width="26" height="38" rx="4.5" fill="${T.sage}"/>
+      <path d="M15.5 11.5c1.2-1.6 2.8-1.6 2.6 0-.2 1.5 1.4 1.1 2.1-.2.8 1.3 2 1.4 3 0M18 15.5c1-1.4 2.5-1.4 2.3 0-.2 1.3 1.3 1 2-.2.7 1.2 2 1.3 3 0 .8 1 2 1 3 0"/>
+      <circle cx="24" cy="25" r="6" fill="#F6D46B"/>
+      <path d="M17.5 35h13M20.5 38.5h7"/>`,
     'thank-you-card': `
       <rect x="12" y="6" width="24" height="36" rx="2.5" fill="${T.blush}"/>
       ${heart(24, 19.5, 4, '#fff')}
@@ -56,12 +62,13 @@
       <path d="M24 37L13.5 14M24 37l0-25.5M24 37l10.5-23"/>
       <path d="M24 37v6.5"/>
       <circle cx="24" cy="37" r="1.6" fill="#fff"/>`,
+    // Open envelope holding layered arch-shaped cards (as on the real product)
     'invitation': `
-      <rect x="11" y="6" width="26" height="22" rx="1.5" fill="#fff"/>
-      ${heart(24, 14.5, 3, T.pink)}
-      <path d="M17 21h14"/>
-      <path d="M6 20.5v17.5a2 2 0 0 0 2 2h32a2 2 0 0 0 2-2V20.5L24 32z" fill="${T.pink}"/>
-      <path d="M6 38.5l13-10M42 38.5l-13-10"/>`,
+      <path d="M5 21L24 7l19 14v19H5z" fill="#E6DDF3"/>
+      <path d="M13.5 36V22a10.5 10.5 0 0 1 21 0v14z" fill="${T.aqua}"/>
+      <path d="M17 36V23a7 7 0 0 1 14 0v13z" fill="${T.pink}"/>
+      <path d="M20.5 36V24.5a3.5 3.5 0 0 1 7 0V36z" fill="${T.sage}"/>
+      <path d="M5 27.5l19 10 19-10V40H5z" fill="#E6DDF3"/>`,
   };
 
   /* Returns an <svg> element for a product, or null. */
