@@ -519,3 +519,8 @@ body.has-bar { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
 .field-heading { margin-top: 12px; padding-top: 16px; border-top: 1px dashed var(--line); }
 .field-heading h3 { margin: 0 0 2px; font-size: 1.05rem; color: var(--accent); }
 .field-heading .field__hint { margin: 0; }
+
+/* No orphan words: headings balance their lines, other text avoids a lone last word.
+   Browsers without text-wrap get a small script fallback in shared.js. */
+h1, h2, h3, h4, legend { text-wrap: balance; }
+p, li, dd, dt, label, figcaption { text-wrap: pretty; }

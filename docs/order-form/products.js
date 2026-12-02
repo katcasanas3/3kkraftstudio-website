@@ -156,7 +156,7 @@ window.ORDER_CONFIG = {
       ],
     },
     {
-      id: 'postcard', name: 'Postcard (with picture)', price: 20,
+      id: 'postcard', name: 'Postcard', price: 20,
       fields: [ // TODO confirm message field
         { id: 'photos', label: 'Pictures', type: 'file', multiple: true, accept: 'image/*', required: false,
           hint: 'Upload your photos here, or paste a link to them below.' },

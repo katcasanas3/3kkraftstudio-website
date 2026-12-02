@@ -170,3 +170,8 @@ a { color: var(--accent); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal, .reveal .ptile { opacity: 1 !important; transform: none !important; }
 }
+
+/* No orphan words: headings balance their lines, other text avoids a lone last word.
+   Browsers without text-wrap get a small script fallback in shared.js. */
+h1, h2, h3, h4, legend { text-wrap: balance; }
+p, li, dd, dt, label, figcaption { text-wrap: pretty; }

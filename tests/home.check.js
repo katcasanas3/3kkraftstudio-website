@@ -173,6 +173,41 @@ async (page) => {
     await c3.close();
   }
 
+  // ---- No orphan words: CSS where supported, nbsp fallback elsewhere ----
+  {
+    const c = await browser.newContext({ viewport: { width: 375, height: 812 } });
+    const q = await c.newPage();
+    await q.goto(BASE + '/');
+    const wraps = await q.evaluate(() => ['.hero__lead', '#services .scard p', '.cta p', '#gallery-title']
+      .map((s) => getComputedStyle(document.querySelector(s)).textWrap || getComputedStyle(document.querySelector(s)).textWrapStyle));
+    expect('text-wrap set on text (lead, card, cta, heading)', wraps.slice(0, 3).every((w) => /pretty/.test(w)) && /balance/.test(wraps[3]), wraps);
+    for (const path of ['/order-form/']) {
+      await q.goto(BASE + path);
+      const w = await q.evaluate(() => getComputedStyle(document.querySelector('p')).textWrap || getComputedStyle(document.querySelector('p')).textWrapStyle);
+      expect('order form paragraphs use text-wrap pretty', /pretty/.test(w), w);
+    }
+    await c.close();
+
+    // Older browsers (no text-wrap): the last two words are joined with a non-breaking space
+    const c2 = await browser.newContext({ viewport: { width: 375, height: 812 } });
+    await c2.addInitScript(() => { const orig = CSS.supports.bind(CSS); CSS.supports = (a, b) => (/text-wrap/.test(a) ? false : orig(a, b)); });
+    const q2 = await c2.newPage();
+    const e4 = []; q2.on('pageerror', (e) => e4.push(e.message));
+    await q2.goto(BASE + '/');
+    await q2.waitForTimeout(300);
+    const lead = await q2.textContent('.hero__lead');
+    expect('fallback: lead ends "more!" glued', /and more!$/.test(lead), lead);
+    const card = await q2.textContent('#services .scard p');
+    expect('fallback: rendered card text glued', / \S+$/.test(card.trim()), card);
+    await q2.goto(BASE + '/order-form/?item=invitation');
+    await q2.click('#next-btn');
+    await q2.waitForTimeout(300);
+    const hint = await q2.textContent('[data-product="invitation"] .field-heading .field__hint');
+    expect('fallback: order form text glued', / \S+$/.test(hint), hint);
+    expect('fallback: no page errors', e4.length === 0, e4);
+    await c2.close();
+  }
+
   // ---- later tasks append their checks below ----
 
   return { pass: failures.length === 0, failures };
