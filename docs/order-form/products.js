@@ -97,11 +97,11 @@ window.ORDER_CONFIG = {
   products: [
     // Shown in this order: alphabetical, with "Others" always last.
     {
-      id: 'vow-booklet', name: 'Customized vow booklet', price: 150,
+      id: 'vow-booklet', name: 'Customized vows booklet', price: 150,
       fields: [
         ...COUPLE,
         { id: 'design', label: 'Design you chose', type: 'text', required: true, placeholder: 'Design name or number',
-          link: { url: 'https://canva.link/o0la7pf0zuvv00w', text: 'See vow booklet designs' },
+          link: { url: 'https://canva.link/o0la7pf0zuvv00w', text: 'See vows booklet designs' },
           hint: 'Open our designs, pick one, then type its name or number here.' },
         { id: 'monogram', label: 'Monogram', type: 'textfile', required: false, hint: 'Type your initials (e.g. J & M) or upload your own monogram.' },
       ],
@@ -175,8 +175,17 @@ window.ORDER_CONFIG = {
     },
     {
       id: 'thank-you-tag', name: 'Thank you tag', price: 10,
-      fields: [ // TODO confirm fields
-        { id: 'names', label: 'Names on the tag', type: 'text', required: true, placeholder: 'e.g. Juan & Maria', prefill: 'couple' },
+      qtyFrom: 'names', // quantity follows the number of names listed
+      fields: [
+        {
+          id: 'names', label: 'Names on the tags', type: 'repeat', required: true,
+          addLabel: 'Add name', itemName: 'name', hint: 'One tag per name.',
+          columns: [
+            { id: 'title', label: 'Title', type: 'select', options: ['Mr.', 'Ms.', 'Mrs.', 'Dr.', 'Engr.', 'Atty.', 'None'] },
+            { id: 'first', label: 'First name', required: true },
+            { id: 'surname', label: 'Surname' },
+          ],
+        },
         { id: 'date', label: 'Wedding date', type: 'date', required: true, error: 'Please choose the wedding date.' },
         INSPIRATION,
         { id: 'message', label: 'Message', type: 'textarea', required: false, hint: 'Leave blank to use our standard thank-you message.' },
