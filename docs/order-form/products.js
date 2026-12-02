@@ -175,17 +175,10 @@ window.ORDER_CONFIG = {
     },
     {
       id: 'thank-you-tag', name: 'Thank you tag', price: 10,
-      qtyFrom: 'names', // quantity follows the number of names listed
       fields: [
-        {
-          id: 'names', label: 'Names on the tags', type: 'repeat', required: true,
-          addLabel: 'Add name', itemName: 'name', hint: 'One tag per name.',
-          columns: [
-            { id: 'title', label: 'Title', type: 'select', options: ['Mr.', 'Ms.', 'Mrs.', 'Dr.', 'Engr.', 'Atty.', 'None'] },
-            { id: 'first', label: 'First name', required: true },
-            { id: 'surname', label: 'Surname' },
-          ],
-        },
+        { id: 'names', label: 'Names on the tags', type: 'textarea', rows: 6, required: true,
+          hint: 'Type or paste all the names, one per line.', placeholder: 'Mr. Juan Santos\nMs. Ana Reyes\nTita Baby',
+          error: 'Please add the names for the tags.' },
         { id: 'date', label: 'Wedding date', type: 'date', required: true, error: 'Please choose the wedding date.' },
         INSPIRATION,
         { id: 'message', label: 'Message', type: 'textarea', required: false, hint: 'Leave blank to use our standard thank-you message.' },
