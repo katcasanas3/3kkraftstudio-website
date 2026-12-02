@@ -73,12 +73,20 @@
     return isNaN(d) ? v : d.toLocaleDateString('en-PH', { day: 'numeric', month: 'long', year: 'numeric' });
   }
 
+  function prettyTime(v) {
+    const m = /^(\d{1,2}):(\d{2})/.exec(v || '');
+    if (!m) return v || '';
+    const hr = +m[1];
+    return ((hr % 12) || 12) + ':' + m[2] + (hr < 12 ? ' AM' : ' PM');
+  }
+
   function requiredMsg(f) {
     if (f.error) return f.error;
     // Generic wording that reads well for any label (the label sits right above the message).
     if (f.type === 'design') return 'Please choose a design.';
     if (f.type === 'select' || f.type === 'radio') return 'Please choose one.';
     if (f.type === 'date') return 'Please choose a date.';
+    if (f.type === 'time') return 'Please choose a time.';
     if (f.type === 'file') return 'Please add a file.';
     return 'Please fill this in.';
   }
@@ -112,7 +120,7 @@
     } else if (f.type === 'select') {
       input = h('select', { id: key, name: key }, h('option', { value: '' }, 'Select…'), f.options.map((o) => h('option', { value: o }, o)));
     } else {
-      const type = ['tel', 'url', 'date', 'number'].includes(f.type) ? f.type : 'text';
+      const type = ['tel', 'url', 'date', 'time', 'number'].includes(f.type) ? f.type : 'text';
       input = h('input', {
         id: key, name: key, type, placeholder: f.placeholder,
         autocomplete: f.autocomplete || 'off',
@@ -131,7 +139,7 @@
       el,
       focus: () => input,
       value,
-      display: () => (f.type === 'date' ? prettyDate(value()) : value()),
+      display: () => (f.type === 'date' ? prettyDate(value()) : f.type === 'time' ? prettyTime(value()) : value()),
       validate() {
         const v = value();
         if (!v) return f.required ? requiredMsg(f) : '';
@@ -565,10 +573,14 @@
       const active = () => checkbox.checked;
       register(qtyField, p.name + ': quantity', active);
 
-      const itemFields = C.itemNote
+      const itemFields = C.itemNote && p.itemNote !== false
         ? p.fields.concat({ id: 'note', type: 'textarea', rows: 3, required: false, ...C.itemNote })
         : p.fields;
       itemFields.forEach((f) => {
+        if (f.type === 'heading') { // a small section title inside the item, not a question
+          page.append(h('div', { class: 'field-heading' }, h('h3', null, f.label), f.hint ? h('p', { class: 'field__hint' }, f.hint) : null));
+          return;
+        }
         const key = p.id + '__' + f.id;
         const onChange = p.qtyFrom === f.id ? (n) => syncQty(entry, n) : null;
         const ctrl = buildField(key, f, onChange);

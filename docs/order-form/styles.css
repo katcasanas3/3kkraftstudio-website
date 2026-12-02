@@ -514,3 +514,8 @@ body.has-bar { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
 .summary + .production-note { margin-top: 14px; }
 .price-note { margin: 0; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg); border: 1px solid var(--line); font-size: .875rem; color: var(--ink); }
 .item-page__price { white-space: normal; text-align: right; flex: 0 1 34%; line-height: 1.35; }
+
+/* Section titles inside an item, e.g. "The entourage" on the invitation */
+.field-heading { margin-top: 12px; padding-top: 16px; border-top: 1px dashed var(--line); }
+.field-heading h3 { margin: 0 0 2px; font-size: 1.05rem; color: var(--accent); }
+.field-heading .field__hint { margin: 0; }

@@ -36,6 +36,40 @@ async (page) => {
     expect('no page errors (invitation)', errs.length === 0, errs);
     await p.close();
   }
+  // invitation fields: sections, time, entourage, no duplicate notes box
+  {
+    const { p, errs } = await open('/order-form/?item=invitation');
+    await p.click('#next-btn');
+    const pg = '[data-product="invitation"]';
+    const heads = await p.$$eval(pg + ' .field-heading h3', (h) => h.map((x) => x.textContent));
+    expect('invitation section headings', JSON.stringify(heads) === JSON.stringify(['The finer details', 'The entourage']), heads);
+    for (const id of ['time', 'ceremony', 'reception', 'website', 'motif', 'monogram', 'dresscode', 'gifts', 'additional',
+      'groomparents', 'brideparents', 'principal', 'bestman', 'maidofhonor', 'secondary', 'groomsmen', 'bridesmaids',
+      'ringbearer', 'biblebearer', 'coinbearer', 'flowergirls', 'littlegroom', 'littlebride']) {
+      expect('invitation has field ' + id, await p.$(pg + ' [data-key="invitation__' + id + '"]') !== null, id);
+    }
+    expect('time is a time input', (await p.getAttribute('#invitation__time', 'type', { timeout: 2000 }).catch(() => null)) === 'time', null);
+    expect('no generic notes box on invitation', (await p.$('[data-key="invitation__note"]')) === null, 'present');
+    await p.fill('#invitation__groom', 'Juan'); await p.fill('#invitation__bride', 'Maria');
+    await p.fill('#invitation__date', '2027-06-12'); await p.fill('#invitation__time', '15:30');
+    await p.fill('#invitation__ceremony', 'St. Jerome Parish'); await p.fill('#invitation__reception', 'Hacienda Isabella');
+    await p.click('#next-btn');
+    const onCustomer = await p.isVisible('#fullName').catch(() => false);
+    expect('entourage optional: can continue', onCustomer, onCustomer);
+    // submit (backend stubbed) and read what would be emailed
+    let body = null;
+    await p.route('https://script.google.com/**', (r) => { body = JSON.parse(r.request().postData()); r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true,"orderId":"T1"}' }); });
+    await p.fill('#fullName', 'Ana Cruz'); await p.fill('#contact', '09171234567'); await p.fill('#address', '1 Rizal Ave, Taytay, Rizal');
+    await p.check('input[name="shipping"] >> nth=0');
+    await p.click('#next-btn');
+    await p.click('#next-btn');
+    await p.waitForSelector('#done-view:not([hidden])', { timeout: 15000 }).catch(() => {});
+    const det = body ? Object.fromEntries(body.items[0].details.map((d) => [d.label, d.value])) : {};
+    expect('time sent as 3:30 PM', det['Wedding time'] === '3:30 PM', det['Wedding time']);
+    expect('ceremony sent', det['Ceremony venue'] === 'St. Jerome Parish', det['Ceremony venue']);
+    expect('no page errors (invitation fields)', errs.length === 0, errs);
+    await p.close();
+  }
   // unknown id selects nothing, no errors
   {
     const { p, errs } = await open('/order-form/?item=nope');

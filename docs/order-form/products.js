@@ -8,7 +8,8 @@
 
    FIELD TYPES you can use in `fields`:
      text      one-line answer            textarea  multi-line answer
-     date      date picker                number    number
+     date      date picker                time      time picker
+     number    number                     heading   section title (label + optional hint), not a question
      select    dropdown   (needs options: ['A', 'B'])
      radio     big tap buttons (needs options: ['A', 'B'])
      design    tappable design picker (needs options: a DESIGNS list below)
@@ -192,11 +193,37 @@ window.ORDER_CONFIG = {
       id: 'invitation', name: 'Wedding invitation', price: null, quoteOnly: true, min: 5,
       fromPrice: 120, // starting price per invitation, shown as "From ₱120 each" (not added to the subtotal)
       priceNote: 'Starts at ₱120 per invitation (3 pages). The final price depends on the number of pages, paper and finish, and we\'ll confirm it in your quote.',
-      fields: [ // TODO confirm fields
+      itemNote: false, // "Additional details" below covers this, so no extra notes box
+      fields: [
         ...COUPLE,
-        { id: 'venue', label: 'Ceremony and reception venue', type: 'text', required: true },
-        { id: 'motif', label: 'Motif, colors and design ideas', type: 'textarea', required: false },
+        { id: 'time', label: 'Wedding time', type: 'time', required: true, error: 'Please choose the wedding time.' },
+        { id: 'ceremony', label: 'Ceremony venue', type: 'text', required: true, placeholder: 'Church or venue name and city', error: 'Please enter the ceremony venue.' },
+        { id: 'reception', label: 'Reception venue', type: 'text', required: true, placeholder: 'Venue name and city', error: 'Please enter the reception venue.' },
+        { id: 'website', label: 'Wedding website', type: 'text', required: false, placeholder: 'e.g. www.withjoy.com/juan-and-maria', autocapitalize: 'none' },
+        { id: 'motif', label: 'Motif or color palette', type: 'textarea', rows: 2, required: false, placeholder: 'e.g. sage green, ivory and gold' },
         INSPIRATION,
+        { id: 'monogram', label: 'Monogram', type: 'textfile', required: false, hint: 'Type your initials (e.g. J & M) or upload your own monogram.' },
+
+        { type: 'heading', label: 'The finer details', hint: 'Fill in what you want printed on your invitation.' },
+        { id: 'dresscode', label: 'Dress code', type: 'textarea', rows: 2, required: false, placeholder: 'e.g. Formal. Gentlemen in barong, ladies in pastel long dresses.' },
+        { id: 'gifts', label: 'Note on gifts', type: 'textarea', rows: 2, required: false, placeholder: 'e.g. Your presence is our gift. If you wish, a monetary gift is appreciated.' },
+        { id: 'additional', label: 'Additional details or other notes', type: 'textarea', rows: 3, required: false },
+
+        { type: 'heading', label: 'The entourage', hint: "Skip anything that doesn't apply. For lists, put one name per line." },
+        { id: 'groomparents', label: "Groom's parents", type: 'textarea', rows: 2, required: false, placeholder: 'Mr. Jose Santos\nMrs. Ana Santos' },
+        { id: 'brideparents', label: "Bride's parents", type: 'textarea', rows: 2, required: false, placeholder: 'Mr. Pedro Reyes\nMrs. Luz Reyes' },
+        { id: 'principal', label: 'Principal sponsors', type: 'textarea', rows: 4, required: false },
+        { id: 'bestman', label: 'Best man', type: 'text', required: false },
+        { id: 'maidofhonor', label: 'Maid of honor', type: 'text', required: false },
+        { id: 'secondary', label: 'Secondary sponsors (veil, cord, candle)', type: 'textarea', rows: 3, required: false, placeholder: 'Veil: …\nCord: …\nCandle: …' },
+        { id: 'groomsmen', label: 'Groomsmen', type: 'textarea', rows: 3, required: false },
+        { id: 'bridesmaids', label: 'Bridesmaids', type: 'textarea', rows: 3, required: false },
+        { id: 'ringbearer', label: 'Ring bearer', type: 'text', required: false },
+        { id: 'biblebearer', label: 'Bible bearer', type: 'text', required: false },
+        { id: 'coinbearer', label: 'Coin bearer', type: 'text', required: false },
+        { id: 'flowergirls', label: 'Flower girls', type: 'textarea', rows: 2, required: false },
+        { id: 'littlegroom', label: 'Little groom', type: 'text', required: false },
+        { id: 'littlebride', label: 'Little bride', type: 'text', required: false },
       ],
     },
     {
